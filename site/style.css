@@ -1,0 +1,17 @@
+@font-face{font-family:Londrina;src:url(fonts/londrina-solid-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Londrina;src:url(fonts/londrina-solid-latin-900-normal.woff2);font-weight:900;font-display:swap}
+@font-face{font-family:Andika;src:url(fonts/andika-latin-ext-400-normal.woff2);font-weight:400;font-display:swap;unicode-range:U+100-2BA,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Andika;src:url(fonts/andika-latin-400-normal.woff2);font-weight:400;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2DC,U+300-329,U+1EB8-1EB9,U+1ECC-1ECD,U+2000-22FF}
+@font-face{font-family:Andika;src:url(fonts/andika-latin-700-normal.woff2);font-weight:700;font-display:swap}
+:root{color-scheme:light;--cotton:#eef2fa;--fold:#dfe6f4;--wax:#a9b6dc;--ink:#1a1f5c;--soft:#535a8c;--dye:#2f3fb0;--kola:#c77700;--resist:#eef2fa}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--cotton:#12163f;--fold:#1b2054;--wax:#454d93;--ink:#e8ecfb;--soft:#a9b1dd;--dye:#7d8cf2;--kola:#cd8916;--resist:#12163f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cotton);color:var(--ink);font:16px/1.55 Andika,system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 24px 80px}
+h1,h2,.goal b,.name{font-family:Londrina,Andika,sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7.4vw,84px);font-weight:900;max-width:15em;margin:48px 0 40px}
+h2{font-size:34px}h3{font-size:16px;margin:0 0 8px}p{margin:0;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--kola);outline-offset:3px}
+.sub{color:var(--soft);font-size:15px}
+[hidden]{display:none!important}

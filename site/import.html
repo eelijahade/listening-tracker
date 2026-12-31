@@ -1,17 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Import Spotify history</title>
-<style>
-:root{color-scheme:light dark}
-body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:620px;margin:0 auto;padding:32px 16px}
-input,button{font:inherit}button{padding:8px 16px}#out{margin:24px 0;white-space:pre-line}
-</style></head><body>
+<link rel="stylesheet" href="style.css">
+<style>main{max-width:720px}h1{font-size:56px;margin:32px 0 16px}input,button{font:inherit;color:inherit}input{margin-top:24px;max-width:100%}button{background:var(--ink);color:var(--cotton);border:0;padding:10px 20px;cursor:pointer}#out{margin:24px 0;white-space:pre-line}</style></head><body><main>
 <p><a href="./">Back to the tracker</a></p>
 <h1>Import Spotify history</h1>
 <p>Choose every <b>Streaming_History_Audio</b> file from your Spotify download. They're read in this browser and not uploaded anywhere. The saved file holds only daily minutes per artist, with no IP addresses, devices or play times.</p>
 <input type="file" id="files" accept=".json,application/json" multiple aria-label="Spotify history files">
 <div id="out" role="status"></div>
 <button id="dl" hidden>Save spotify.json</button>
+</main>
 <script>
 const TZ="Europe/London", out=document.getElementById("out"), dl=document.getElementById("dl");
 const fmt=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}), cache={};
