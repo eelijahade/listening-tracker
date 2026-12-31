@@ -255,6 +255,18 @@ def main():
                     day[tag(a)] += ms / 60000
             daily[d] = {k: round(v) for k, v in day.items()}
 
+    # Every artist's minutes, so Tape can answer about any of them: last 30 days, target year, all on record.
+    since, artists = (today - timedelta(days=30)).isoformat(), {}
+    for d, rows in official.items():
+        for a, ms in rows.items():
+            if tag(a) not in UNCOUNTED:
+                for one in a.split(SEP):
+                    row = artists.setdefault(one, [0, 0, 0])
+                    row[2] += ms / 60000
+                    row[1] += ms / 60000 if d[:4] == str(CFG["target_year"]) else 0
+                    row[0] += ms / 60000 if d >= since else 0
+    artists = {a: [round(v) for v in row] for a, row in artists.items()}
+
     this_week = monday(today)
     weekly = defaultdict(lambda: {"faith": 0.0, "secular": 0.0, "untagged": 0.0})
     for d, rows in official.items():
@@ -303,7 +315,7 @@ def main():
     save(ROOT / "site" / "data.json", {
         "updated": datetime.now(TZ).isoformat(timespec="minutes"), "config": CFG, "weeks": weeks, "compare": compare,
         "this_week": split(lambda d: d >= this_week.isoformat()), "year": split(lambda d: d[:4] == year),
-        "days": daily, "year_elapsed": round(elapsed, 5),
+        "days": daily, "artists": artists, "first_day": min(official, default=""), "year_elapsed": round(elapsed, 5),
         "sounds_week": sounds(lambda d: last_mon <= d < this_week.isoformat()), "sounds_year": sounds(lambda d: d[:4] == year),
         "top_week": top(lambda d: last_mon <= d < this_week.isoformat()), "top_week_start": last_mon,
         "top_month": top(lambda d: d >= month_from),
