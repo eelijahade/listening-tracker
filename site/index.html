@@ -49,9 +49,9 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(show).catch(()=>$("
 function show(d){
   if(!d.updated){$("updated").textContent="No data yet. Run the workflow from the repo's Actions tab.";return}
   $("app").hidden=false;$("updated").textContent="Updated "+new Date(d.updated).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:d.config.timezone});
-  const c=d.config, edit=d.repo?`https://github.com/${esc(d.repo)}/edit/main/artists.csv`:"";
+  const c=d.config, edit=d.repo?`https://github.com/${esc(d.repo)}/edit/main/artists.txt`:"";
   if(d.untagged.length||d.warnings.length){$("flags").hidden=false;$("flags").innerHTML=
-    (d.untagged.length?`<h2>⚑ ${d.untagged.length} artist${d.untagged.length>1?"s":""} to tag</h2><p class="sub">Their minutes count towards the total, but not as God-oriented until tagged. ${edit?`<a href="${edit}">Edit artists.csv</a>`:""}</p><p style="margin-top:8px">${d.untagged.slice(0,12).map(a=>`${esc(a.artist)} (${num(a.minutes)} min)`).join(", ")}${d.untagged.length>12?` and ${d.untagged.length-12} more`:""}</p>`:"")+
+    (d.untagged.length?`<h2>⚑ ${d.untagged.length} artist${d.untagged.length>1?"s":""} to tag</h2><p class="sub">Their minutes count towards the total, but not as God-oriented until tagged. ${edit?`<a href="${edit}">Edit artists.txt</a>`:""}</p><p style="margin-top:8px">${d.untagged.slice(0,12).map(a=>`${esc(a.artist)} (${num(a.minutes)} min)`).join(", ")}${d.untagged.length>12?` and ${d.untagged.length-12} more`:""}</p>`:"")+
     (d.warnings.length?`<h2 style="margin-top:${d.untagged.length?16:0}px">⚠ Needs a look</h2><ul>${d.warnings.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:"")}
   $("ytitle").textContent=c.target_year+" targets";
   const goal=(label,have,target,col)=>{const pace=target*d.year_elapsed,gap=have-pace;return `<div style="margin-top:12px"><p>${label}</p><p class="big">${num(have)} min</p><div class="bar"><i style="width:${Math.min(100,100*have/target)}%;background:${col}"></i>${d.year_elapsed>0&&d.year_elapsed<1?`<b style="left:${100*d.year_elapsed}%"></b>`:""}</div><p class="sub">${(100*have/target).toFixed(1)}% of ${num(target)}${d.year_elapsed>0?`. ${num(Math.abs(gap))} min ${gap<0?"behind":"ahead of"} pace`:""}</p></div>`};

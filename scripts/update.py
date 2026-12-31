@@ -124,7 +124,7 @@ def pull_listenbrainz():
             before = page[-1]["listened_at"]
             time.sleep(0.5)
     except (RuntimeError, KeyError, TypeError) as e:
-        warnings.append(f"ListenBrainz didn't answer ({e}). Check the username, or type totals into data/manual_check.csv.")
+        warnings.append(f"ListenBrainz didn't answer ({e}). Check the username, or type totals into data/manual_check.txt.")
         return store
     rows, seen = [], set()
     for x in listens:
@@ -145,20 +145,20 @@ def pull_listenbrainz():
 
 def manual_check():
     out = {}
-    p = DATA / "manual_check.csv"
+    p = DATA / "manual_check.txt"
     if p.exists():
         for row in csv.DictReader(p.open(encoding="utf-8-sig")):
             try:
                 out[monday(date.fromisoformat(row["week_start"].strip()))] = float(row["minutes"].replace(",", ""))
             except (ValueError, AttributeError, KeyError, TypeError):
-                warnings.append(f"Skipped a line in manual_check.csv I couldn't read: {row}")
+                warnings.append(f"Skipped a line in manual_check.txt I couldn't read: {row}")
     return out
 
 
 # ---------- tags ----------
 def load_tags():
     names, tags = {}, {}
-    with (ROOT / "artists.csv").open(encoding="utf-8-sig", newline="") as f:
+    with (ROOT / "artists.txt").open(encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             name, tag = (row.get("artist") or "").strip(), (row.get("tag") or "").strip().lower()
             if not name:
@@ -170,6 +170,11 @@ def load_tags():
 
 
 def main():
+    # These lists used to be .csv, which opens in Excel. Move any old copy across, keeping its tags.
+    for old in (ROOT / "artists.csv", DATA / "manual_check.csv"):
+        if old.exists():
+            new = old.with_suffix(".txt")
+            old.unlink() if new.exists() else old.rename(new)
     today = datetime.now(TZ).date()
     try:
         sf = pull_statsfm(today)
@@ -200,7 +205,7 @@ def main():
         tags.setdefault(k, "")
     # Untagged artists go to the top, most played first, so they're easy to find and tag.
     order = sorted(names, key=lambda k: (tags[k] in TAGS, -weight[k] if tags[k] not in TAGS else 0, k))
-    with (ROOT / "artists.csv").open("w", encoding="utf-8", newline="") as f:
+    with (ROOT / "artists.txt").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["artist", "tag"])
         w.writerows([names[k], tags[k]] for k in order)

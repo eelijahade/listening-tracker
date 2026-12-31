@@ -10,11 +10,11 @@ Tracks how much music I listen to each week, and how much of it is God-oriented.
 
 | File | What for |
 |---|---|
-| `artists.csv` | Tag each artist `faith`, `secular`, `sounds` (rain, sleep, nature: shown but not counted) or `ignore` (a podcast or audiobook that slipped in). New artists appear at the top with no tag. A collaboration is `faith` if any artist on it is. |
-| `data/manual_check.csv` | Backup if ListenBrainz stops answering: one line per week, such as `2027-01-04,1150`. |
+| `artists.txt` | Tag each artist `faith`, `secular`, `sounds` (rain, sleep, nature: shown but not counted) or `ignore` (a podcast or audiobook that slipped in). New artists appear at the top with no tag. A collaboration is `faith` if any artist on it is. |
+| `data/manual_check.txt` | Backup if ListenBrainz stops answering: one line per week, such as `2027-01-04,1150`. |
 | `config.json` | Usernames, link date and targets. |
 
-Pull in GitHub Desktop before editing, because the weekly run also saves to this repo.
+Both lists open in Notepad. Pull in GitHub Desktop before editing, because the weekly run also saves to this repo.
 
 ## Spotify history
 
