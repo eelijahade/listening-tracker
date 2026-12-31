@@ -1,8 +1,4 @@
 artist,tag
-Faith Captain,faith
-Malcolm Rue,faith
-Connor Price,secular
-Marty,secular
 AJR,secular
 anbuu,secular
 Andy Mineo,faith
@@ -13,12 +9,14 @@ Brian Crain,secular
 Brooke Ligertwood,faith
 Chandler Moore,faith
 Clergystrings,faith
+Connor Price,secular
 Cécile Corbel,secular
 Dunsin Oyekan,faith
 Elevation Worship,faith
 Emma Nissen,faith
 EmmaOMG,faith
 eugenio izzi,secular
+Faith Captain,faith
 gio.,faith
 Great Grace Music,faith
 Haddon,faith
@@ -44,6 +42,8 @@ L'Indécis,secular
 Lauren Daigle,faith
 Lawrence Oyor,faith
 Lecrae,faith
+Malcolm Rue,faith
+Marty,secular
 Max Richter,secular
 Micah Stampley,faith
 morningtime,secular
