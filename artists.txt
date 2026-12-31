@@ -64,3 +64,5 @@ vimef,secular
 Víkingur Ólafsson,secular
 William Toll,faith
 막스 리히터,secular
+The OhEmGee Band,faith
+The OhEmGee Choir,faith
