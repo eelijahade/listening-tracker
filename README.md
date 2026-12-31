@@ -4,7 +4,7 @@ Tracks how much music I listen to each week, and how much of it is God-oriented.
 
 - **Official number:** stats.fm from `link_date` in `config.json`. Before that, Spotify's extended streaming history.
 - **Cross-check:** ListenBrainz, compared every week. Gaps over 10% are flagged on the page.
-- **Runs:** every Monday through GitHub Actions, or any time from Actions > Update listening data > Run workflow.
+- **Runs:** every hour through GitHub Actions, or any time from Actions > Update listening data > Run workflow.
 
 ## Things I edit
 

@@ -14,7 +14,9 @@ CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 TZ = ZoneInfo(CFG["timezone"])
 LINK = date.fromisoformat(CFG["link_date"])
 DAY = timedelta(days=1)
-REFETCH_DAYS = 14          # re-pull recent days each run, so late offline syncs are caught
+# Most runs re-pull the last 2 days. The early-morning ones re-pull 14, so late offline syncs are caught.
+REFETCH_DAYS = 14 if datetime.now(TZ).hour in (4, 5) or os.environ.get("DEEP") else 2
+KEEP_LIVE_DAYS = 16
 FALLBACK_MS = 210_000      # 3m30s, used only when no track length is known at all
 TAGS = {"faith", "secular", "sounds", "ignore"}
 UNCOUNTED = {"sounds", "ignore"}   # sounds = rain, sleep, nature. ignore = podcast or audiobook that slipped in
@@ -74,6 +76,26 @@ def merge(store, plays, start):
 
 
 # ---------- stats.fm: the official source ----------
+def live_plays(api, user, saved, names, start):
+    """stats.fm can take hours to save a play, but its live feed has the last 50 straight away.
+    Keep our own log of that feed, and use a play from it only until stats.fm has saved the same one."""
+    log = load("live_plays.json", {})
+    try:
+        for s in get_json(f"{api}/users/{user}/streams/recent?limit=50", tries=3)["items"]:
+            names.update({str(a["id"]): a["name"] for a in s["track"]["artists"]})
+            log[s["endTime"]] = {"trackName": s["track"]["name"], "playedMs": s["durationMs"] or 0,
+                                 "artistIds": [a["id"] for a in s["track"]["artists"]]}
+    except (RuntimeError, KeyError, TypeError):
+        print("The live feed didn't answer. Using saved plays only.")
+    minute = lambda t: int(datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp()) // 60
+    oldest = epoch(min(start, datetime.now(TZ).date() - timedelta(days=KEEP_LIVE_DAYS))) // 60
+    log = {t: p for t, p in log.items() if minute(t) >= oldest}
+    save(DATA / "live_plays.json", log)
+    done = {minute(s["endTime"]) + i for s in saved.values() for i in (-1, 0, 1)}
+    return {"live " + t: {"endTime": t, **p} for t, p in log.items()
+            if minute(t) not in done and minute(t) >= epoch(start) // 60}
+
+
 def pull_statsfm(today):
     api = "https://api.stats.fm/api/v1"
     user = urllib.parse.quote(CFG["statsfm_user"], safe="")
@@ -86,6 +108,7 @@ def pull_statsfm(today):
             raw[s["id"]] = s
         time.sleep(0.3)
         d += DAY
+    raw |= live_plays(api, user, raw, names, start)
     need = sorted({str(a) for s in raw.values() for a in s["artistIds"]} - set(names), key=int)
     for i in range(0, len(need), 25):
         for a in get_json(f"{api}/artists/list?ids={','.join(need[i:i + 25])}")["items"]:
