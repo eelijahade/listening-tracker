@@ -1,4 +1,166 @@
 {
+ "artists": {
+  "A Tribe Apart": [
+   4,
+   0,
+   4
+  ],
+  "Anendlessocean": [
+   3,
+   0,
+   3
+  ],
+  "Brandon Lake": [
+   10,
+   0,
+   10
+  ],
+  "Chandler Moore": [
+   17,
+   0,
+   17
+  ],
+  "Chris Brown": [
+   10,
+   0,
+   10
+  ],
+  "Clergystrings": [
+   20,
+   0,
+   20
+  ],
+  "Dasola Akinbule": [
+   10,
+   0,
+   10
+  ],
+  "Dunsin Oyekan": [
+   10,
+   0,
+   10
+  ],
+  "EJ Newton": [
+   9,
+   0,
+   9
+  ],
+  "Ebuka Songs": [
+   11,
+   0,
+   11
+  ],
+  "Elevation Worship": [
+   10,
+   0,
+   10
+  ],
+  "EmmaOMG": [
+   158,
+   0,
+   158
+  ],
+  "Faith Captain": [
+   11,
+   0,
+   11
+  ],
+  "Great Grace Music": [
+   9,
+   0,
+   9
+  ],
+  "Hope Darst": [
+   16,
+   0,
+   16
+  ],
+  "Joe Mettle": [
+   34,
+   0,
+   34
+  ],
+  "Jumoke Oshoboke": [
+   7,
+   0,
+   7
+  ],
+  "Lawrence Oyor": [
+   6,
+   0,
+   6
+  ],
+  "Love Song": [
+   6,
+   0,
+   6
+  ],
+  "Malcolm Rue": [
+   4,
+   0,
+   4
+  ],
+  "Micah Stampley": [
+   6,
+   0,
+   6
+  ],
+  "Moses Bliss": [
+   11,
+   0,
+   11
+  ],
+  "Nathaniel bassey": [
+   86,
+   0,
+   86
+  ],
+  "Oba": [
+   7,
+   0,
+   7
+  ],
+  "Onos Ariyo": [
+   2,
+   0,
+   2
+  ],
+  "Sunmisola Agbebi": [
+   24,
+   0,
+   24
+  ],
+  "The Belonging Co": [
+   16,
+   0,
+   16
+  ],
+  "The OhEmGee Band": [
+   21,
+   0,
+   21
+  ],
+  "The OhEmGee Choir": [
+   17,
+   0,
+   17
+  ],
+  "Travis Greene": [
+   20,
+   0,
+   20
+  ],
+  "Unwana Bassey": [
+   7,
+   0,
+   7
+  ],
+  "kaestrings": [
+   73,
+   0,
+   73
+  ]
+ },
  "compare": [],
  "config": {
   "flag_percent": 10,
@@ -17,6 +179,7 @@
    "untagged": 0
   }
  },
+ "first_day": "2026-12-31",
  "repo": "eelijahade/listening-tracker",
  "sounds_week": 0.0,
  "sounds_year": 0.0,
@@ -82,7 +245,7 @@
  "top_week": [],
  "top_week_start": "2026-12-21",
  "untagged": [],
- "updated": "2026-12-31T20:15+00:00",
+ "updated": "2026-12-31T20:30+00:00",
  "warnings": [],
  "weeks": [],
  "year": {
