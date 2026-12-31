@@ -3,123 +3,151 @@
 <title>Listening Tracker</title>
 <link rel="stylesheet" href="style.css">
 <style>
-header{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap}.name{font-size:24px}
-section{margin-top:80px}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px}
-/* the cloth: a strip for each month, a patch for each week */
-#cloth{display:grid;grid-template-columns:repeat(12,1fr);align-items:start;gap:8px 5px;touch-action:manipulation}
-.strip p{font-size:14px;color:var(--soft);line-height:1.3;margin-bottom:4px}
-.strip svg{display:block;width:100%;margin-bottom:5px;background:var(--fold);cursor:pointer;overflow:hidden}
-.strip .on{outline:3px solid var(--ink);outline-offset:1px}
-.m{fill:none;stroke:var(--wax);stroke-width:2}.m .s{fill:var(--wax);stroke:none}
-.r{fill:none;stroke:var(--resist);stroke-width:2.4}.r .s{fill:var(--resist);stroke:none}
-#read{margin-top:16px;min-height:3.1em}
-.how{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px}.how i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px}
-#flags{margin-top:40px;border-left:6px solid var(--kola);padding:4px 0 4px 20px}#flags ul{margin:4px 0;padding-left:20px}#flags p+ul,#flags ul+p{margin-top:8px}
-.goal b{display:block;font-size:clamp(36px,3.7vw,44px);margin:4px 0 12px}
-.bar{height:20px;background:var(--fold);position:relative}.bar i{position:absolute;inset:0 auto 0 0}.bar u{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink);box-shadow:0 0 0 2px var(--cotton)}
-.goal .sub{margin-top:12px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap}
-.pick button{font:inherit;font-size:15px;padding:6px 0;margin-left:20px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);cursor:pointer}.pick button:first-child{margin-left:0}
-.pick button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
-.key{display:flex;gap:4px 24px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin:12px 0}.key i{display:inline-block;width:20px;height:4px;vertical-align:middle;margin-right:8px}.key .dash{height:0;border-top:2px dashed var(--soft)}
-#chart{position:relative}#chart svg{display:block;width:100%;overflow:visible}#chart text{fill:var(--soft);font-size:13px}
-#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--cotton);padding:8px 14px;font-size:14px;white-space:nowrap;top:0}
-ol{list-style:none;margin:0;padding:0}ol li{padding:7px 0}ol div{display:flex;justify-content:space-between;gap:16px}ol div span:first-child{overflow-wrap:anywhere}
-ol i{display:block;height:6px;margin-top:2px;background:var(--wax);min-width:3px}ol .faith{background:var(--dye)}ol .secular{background:var(--kola)}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;margin-top:16px}
-th,td{text-align:left;padding:10px 20px 10px 0;vertical-align:top;border-top:1px solid var(--wax)}th{font-weight:400;color:var(--soft);border:0;white-space:nowrap}
-.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.nw{white-space:nowrap}.why{min-width:240px;color:var(--soft);font-size:14px}
-details{margin-top:16px}summary{cursor:pointer;color:var(--soft)}
-footer{margin-top:80px}
-@media(max-width:700px){main{padding:20px 16px 56px}section{margin-top:64px}.two{grid-template-columns:1fr;gap:40px}#cloth{grid-template-columns:repeat(6,1fr);gap:20px 5px}h1{margin:36px 0 28px}}
-</style></head><body><main>
-<header><p class="name">Listening Tracker</p><p class="sub" id="updated">Loading</p></header>
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+header .wrap{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.logo{font-size:24px;margin-right:auto}nav{display:flex;gap:24px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.art{display:block;width:100%;overflow:visible}.l{fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}.k{fill:var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:40px;padding-bottom:80px}
+.stickers{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:8px 20px;align-items:center}.stickers svg:first-child{grid-row:span 2}
+h1{font-size:clamp(34px,4.3vw,54px)}.hero p{margin:20px 0 28px}
+.split{display:grid;grid-template-columns:1fr 1fr;background:var(--god);color:var(--cream)}
+.story{padding:88px 48px 104px;max-width:560px;margin-left:auto}.story h2{font-size:clamp(28px,3vw,38px);color:var(--pink)}.story p{margin-top:18px}
+.scene{display:block;width:100%;height:100%;min-height:360px}
+.ribbon{display:block;width:100%;height:auto;margin:-5.3vw 0 -5.1vw;position:relative;z-index:1}.ribbon text{font:700 25px Corben,serif;fill:var(--ink)}
+.goals{background:var(--pink);padding:128px 0 96px}
+.check{display:grid;grid-template-columns:1fr 1fr;max-width:860px;margin:0 auto}
+.check>*{aspect-ratio:1;display:grid;align-content:center;padding:40px;min-width:0}.check .t{background:var(--cream)}.check h2{font-size:clamp(24px,2.9vw,34px);margin:4px 0 20px}
+.check .art{max-width:240px;margin:0 auto}
+.bar{height:16px;border-radius:9px;background:var(--line);position:relative;margin-bottom:14px}.bar i{position:absolute;inset:0 auto 0 0;border-radius:9px;min-width:0}.bar u{position:absolute;top:-6px;bottom:-6px;width:4px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--cream)}
+.cal{background:var(--sky)}.cal .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center;padding-top:96px;padding-bottom:96px}
+.cal h2,.big{font-size:clamp(30px,3.6vw,44px)}.cal .txt p{margin-top:16px}
+.month{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.month h3{font-size:20px}.month button{font:700 22px/1 Karla;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}.month button:hover:not(:disabled){background:var(--cream)}.month button:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.grid span{font-size:14px;padding-bottom:4px}
+.grid button{aspect-ratio:1;border:0;font:700 16px Karla;color:var(--ink);background:#c4dff0;cursor:pointer;padding:0}.grid .some{background:var(--cream)}.grid .hit{background:var(--gold)}.grid [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}.lg i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px}
+.plain{padding:96px 0}.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.pick{display:flex;gap:8px}.pick button{font:700 15px/1 Karla;padding:11px 18px;border:0;border-radius:99px;background:none;color:var(--ink);cursor:pointer}.pick button:hover{background:var(--line)}.pick button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.key{display:flex;gap:4px 24px;flex-wrap:wrap;font-size:15px;margin-bottom:12px}.key i{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:middle;margin-right:8px}.key .dash{height:0;border-top:2px dashed var(--ink)}
+#chart{position:relative}#chart svg{display:block;width:100%;overflow:visible}#chart text{fill:var(--soft);font-size:14px}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--cream);padding:10px 14px;border-radius:8px;font-size:15px;white-space:nowrap;top:0}
+.artists{background:var(--gold);padding:96px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:32px}.artists h3{font:700 17px Karla;margin-bottom:12px}
+ol{list-style:none;margin:0;padding:0}ol li{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-top:2px solid var(--ink)}ol b{font:700 21px/1.25 Corben;flex:1;overflow-wrap:anywhere}ol li:first-child b{font-size:34px}
+ol i{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid var(--ink)}.faith{background:var(--god)}.secular{background:var(--sec)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;margin-top:20px}th,td{text-align:left;padding:12px 20px 12px 0;vertical-align:top;border-top:1px solid var(--line)}th{color:var(--soft);font-weight:400;border:0;white-space:nowrap}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.nw{white-space:nowrap}.why{min-width:240px;color:var(--soft);font-size:15px}
+details{margin-top:16px}summary{cursor:pointer}
+#flags{background:var(--mint);padding:20px 0}#flags ul{margin:4px 0;padding-left:20px}
+.wave{display:block;width:100%;height:56px;margin-bottom:-1px}footer{background:var(--mint)}footer .wrap{display:grid;grid-template-columns:1fr 220px;gap:48px;align-items:center;padding-top:40px;padding-bottom:64px}footer p+p{margin-top:16px}
+@media(max-width:760px){.wrap{padding-left:20px;padding-right:20px}nav{order:3;width:100%;gap:18px}.hero,.split,.cal .wrap,.two,footer .wrap{grid-template-columns:1fr}.hero{gap:32px;padding-top:16px;padding-bottom:56px}.story{padding:56px 20px 72px;margin:0}.scene{height:300px;min-height:0}.goals{padding:88px 0 64px}.check{grid-template-columns:1fr}.check>*{aspect-ratio:auto;padding:32px 24px}.check .a2{order:3}.cal .wrap{gap:36px;padding-top:64px;padding-bottom:64px}.plain,.artists{padding:64px 0}.ribbon{width:220%;margin:-11.6vw 0 -11.2vw}footer .art{max-width:160px}}
+.clip{overflow-x:clip}
+#ask{position:fixed;right:20px;bottom:20px;z-index:3;display:flex;align-items:center;gap:8px;padding:6px 22px 6px 12px;border:3px solid var(--ink);background:var(--cream)}#ask svg{width:52px;height:52px}#ask:hover{background:var(--gold);color:var(--ink)}
+#bot{position:fixed;right:20px;bottom:20px;z-index:4;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100dvh - 40px));display:flex;flex-direction:column;background:var(--cream);border:3px solid var(--ink);border-radius:20px;overflow:hidden}
+#bot .top{display:flex;align-items:center;gap:10px;background:var(--mint);padding:8px 8px 8px 14px;border-bottom:3px solid var(--ink)}#bot .top svg{width:52px;height:52px;flex:none}#bot h2{font-size:19px}#bot .top p{font-size:14px;line-height:1.3}#bot .top button{margin-left:auto;width:44px;height:44px;border:0;background:none;font:700 26px/1 Karla;color:var(--ink);cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}#log p{padding:9px 14px;border-radius:16px;max-width:86%;font-size:16px;line-height:1.4;overflow-wrap:anywhere}#log .me{align-self:flex-end;background:var(--god);color:var(--cream)}#log .it{align-self:flex-start;background:#fff}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}#chips button{font:15px/1 Karla;padding:10px 14px;border:2px solid var(--ink);border-radius:99px;background:none;color:var(--ink);cursor:pointer}#chips button:hover{background:var(--gold)}
+#bot form{display:flex;gap:8px;padding:10px 14px 14px;border-top:3px solid var(--ink)}#bot input{flex:1;min-width:0;font:16px Karla;color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:10px 16px;background:#fff}#bot form .pill{padding:10px 18px}
+@media(max-width:760px){#ask{padding:4px 16px 4px 8px;right:12px;bottom:12px}#ask svg{width:40px;height:40px}#bot{right:12px;bottom:12px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="hand" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+<symbol id="phones" viewBox="0 0 200 200"><g transform="translate(9 9)" fill="var(--c)"><path d="M34 112V104C34 60 62 32 100 32S166 60 166 104V112H150C148 72 128 50 100 50S52 72 50 112Z"/><rect x="24" y="110" width="34" height="58" rx="15"/><rect x="142" y="110" width="34" height="58" rx="15"/><path d="M56 116H70V162H56ZM144 116H130V162H144Z"/></g><g class="l" filter="url(#hand)"><path d="M34 112V104C34 60 62 32 100 32S166 60 166 104V112M50 108C52 72 72 50 100 50S148 72 150 108"/><rect x="24" y="110" width="34" height="58" rx="15"/><rect x="142" y="110" width="34" height="58" rx="15"/><path d="M58 116H70V162H58M142 116H130V162H142M33 128V150M167 128V150M86 40H114"/></g></symbol>
+<symbol id="tape" viewBox="0 0 200 200"><g transform="translate(9 9)" fill="var(--c)"><rect x="18" y="46" width="164" height="112" rx="13"/></g><g class="l" filter="url(#hand)"><rect x="18" y="46" width="164" height="112" rx="13"/><path d="M36 62H164V122H36ZM48 76H152"/><circle cx="72" cy="102" r="13"/><circle cx="128" cy="102" r="13"/><path d="M85 96H115M85 108H115M72 97V107M67 102H77M128 97V107M123 102H133M58 158L68 136H132L142 158"/></g><g class="k"><circle cx="29" cy="147" r="3"/><circle cx="171" cy="147" r="3"/><circle cx="84" cy="147" r="3"/><circle cx="116" cy="147" r="3"/></g></symbol>
+<symbol id="mic" viewBox="0 0 200 200"><g transform="rotate(-36 100 100)"><g transform="translate(4 12)" fill="var(--c)"><ellipse cx="100" cy="48" rx="34" ry="36"/><path d="M72 78H128L116 184Q100 194 84 184Z"/></g><g class="l" filter="url(#hand)"><ellipse cx="100" cy="48" rx="34" ry="36"/><path d="M68 40H132M68 56H132M88 14V82M112 14V82M72 84H128V98H72ZM78 98L88 182Q100 190 112 182L122 98"/><rect x="95" y="114" width="10" height="20" rx="5"/></g></g><g class="l" filter="url(#hand)"><path d="M22 96L8 104M34 116L24 128M128 26L140 14M146 42L162 36"/></g></symbol>
+<symbol id="horn" viewBox="0 0 200 200"><g transform="translate(8 9)" fill="var(--c)"><path d="M16 44C32 82 60 90 96 90H192V108H160C176 124 170 150 148 150H96C78 150 72 128 80 110C50 112 30 120 16 154Z"/></g><g class="l" filter="url(#hand)"><path d="M16 44C32 80 60 90 96 90H178V106H96C60 106 32 118 16 154C10 120 10 78 16 44ZM178 88L192 84V112L178 108M88 106C74 118 78 148 96 148H146C168 148 172 120 158 106M96 106C90 118 92 134 102 134H142C154 134 156 116 148 106"/><rect x="98" y="66" width="14" height="66" rx="5"/><rect x="118" y="66" width="14" height="66" rx="5"/><rect x="138" y="66" width="14" height="66" rx="5"/><path d="M105 66V54M125 66V54M145 66V54M98 53H112M118 53H132M138 53H152M26 72C24 90 24 108 26 126"/></g></symbol>
+<symbol id="deck" viewBox="0 0 200 200"><g transform="translate(9 9)" fill="var(--c)"><rect x="14" y="34" width="172" height="130" rx="14"/></g><g class="l" filter="url(#hand)"><rect x="14" y="34" width="172" height="130" rx="14"/><circle cx="82" cy="99" r="52"/><circle cx="82" cy="99" r="40"/><circle cx="82" cy="99" r="29"/><circle cx="82" cy="99" r="16"/><circle cx="160" cy="58" r="10"/><path d="M160 68V118L134 136L126 128M150 146H172M150 154H172"/></g><circle class="k" cx="82" cy="99" r="4"/></symbol>
+<symbol id="keys" viewBox="0 0 200 200"><g transform="translate(9 9)" fill="var(--c)"><rect x="10" y="58" width="180" height="88" rx="10"/></g><g class="l" filter="url(#hand)"><rect x="10" y="58" width="180" height="88" rx="10"/><path d="M10 76H190M36 76V146M62 76V146M87 76V146M113 76V146M138 76V146M164 76V146M150 40C150 30 172 30 172 20V-2M172 -2C180 4 190 6 190 16"/><ellipse cx="164" cy="22" rx="9" ry="7"/></g><g class="k" filter="url(#hand)"><rect x="28" y="76" width="15" height="40"/><rect x="54" y="76" width="15" height="40"/><rect x="105" y="76" width="15" height="40"/><rect x="130" y="76" width="15" height="40"/><rect x="156" y="76" width="15" height="40"/></g></symbol>
+</defs></svg>
+<header><div class="wrap"><p class="logo">Listening Tracker</p><nav><a href="#targets">Targets</a><a href="#calendar">Calendar</a><a href="#artists">Artists</a><a href="#sources">Sources</a></nav></div></header>
+<main>
+<div class="wrap hero"><div class="stickers" aria-hidden="true"><svg class="art" viewBox="0 0 200 200" style="--c:var(--gold)"><use href="#phones"/></svg><svg class="art" viewBox="0 0 200 200" style="--c:var(--sky)"><use href="#tape"/></svg><svg class="art" viewBox="0 0 200 200" style="--c:var(--pink)"><use href="#mic"/></svg></div>
+<div><h1 id="head">Loading your week</h1><p id="updated"></p><a class="pill" href="#artists">See the top artists</a></div></div>
 <div id="app" hidden>
-<h1 id="head"></h1>
-<div id="cloth" tabindex="0" role="group" aria-label="The year, week by week. Use the left and right arrow keys to read each week."></div>
-<p id="read" aria-live="polite"></p>
-<p class="how sub"><span><i style="background:var(--dye)"></i>God-oriented</span><span><i style="background:var(--kola)"></i>Secular</span><span><i style="background:var(--wax)"></i>Not tagged yet</span><span id="fullat"></span></p>
-<div id="flags" hidden></div>
-<section><h2 id="ytitle"></h2><div class="two" id="year" style="margin-top:20px"></div><p class="sub" id="sounds" style="margin-top:20px" hidden></p></section>
-<section id="line" hidden><div class="head"><h2>Hours per week</h2><div class="pick" id="pick"></div></div>
-<div class="key"><span><i style="background:var(--ink)"></i>Total</span><span><i style="background:var(--dye)"></i>God-oriented</span><span><i style="background:var(--kola)"></i>Secular</span><span><i class="dash"></i>Weekly target</span></div>
-<div id="chart"></div><details><summary>Show as a table</summary><div class="scroll" id="wtable"></div></details></section>
-<section><h2>Top artists</h2><div class="two" id="top" style="margin-top:20px"></div><p class="sub" style="margin-top:16px">A song with several artists counts for each of them.</p></section>
-<section><h2>Do the sources agree?</h2><p style="margin-top:12px" id="official"></p><div id="cmp"></div></section>
-<footer class="sub"><p>Music only. Podcasts, audiobooks, and rain or sleep sounds aren't counted.</p><p><a href="import.html">Import Spotify history</a></p></footer>
+<div id="flags" hidden><div class="wrap"></div></div>
+<div class="split"><div class="story"><h2 id="sh"></h2><p id="sp"></p></div>
+<svg class="scene" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="var(--sky)" d="M0 0H600V460H0Z"/><path fill="var(--gold)" d="M-20 330C60 180 150 300 240 180S330 -40 470 -30L300 -60H-40Z"/><path fill="var(--sec)" d="M620 120C520 130 540 260 440 300S330 420 350 500H640Z"/><path fill="var(--mint)" d="M-20 480C40 380 160 420 200 500Z"/><g fill="none" stroke="var(--cream)" stroke-width="12" stroke-linecap="round"><path d="M456 150C486 190 486 250 456 290M490 124C536 180 536 260 490 316M524 98C586 170 586 270 524 342"/></g><svg class="art" x="120" y="60" width="340" height="340" viewBox="0 0 200 200" style="--c:var(--pink)"><use href="#deck"/></svg></svg></div>
+<div class="clip"><svg class="ribbon" viewBox="0 0 1440 150" aria-hidden="true"><path fill="none" stroke="var(--gold)" stroke-width="64" d="M-40 80C200 28 420 124 720 75S1240 28 1480 80"/><path id="rp" fill="none" d="M-1560 88C-1320 36 -1100 132 -800 83S-280 36 -40 88C200 36 420 132 720 83S1240 36 1480 88"/><text><textPath href="#rp" id="rt"></textPath></text></svg></div>
+<section class="goals" id="targets"><div class="wrap"><div class="check">
+<div style="background:var(--gold)" class="a1" aria-hidden="true"><svg class="art" viewBox="0 0 200 200" style="--c:var(--mint)"><use href="#horn"/></svg></div><div class="t" id="g1"></div><div class="t" id="g2"></div><div style="background:var(--sec)" class="a2" aria-hidden="true"><svg class="art" viewBox="0 0 200 200" style="--c:var(--gold)"><use href="#keys"/></svg></div></div>
+<p id="sounds" style="margin:24px auto 0;text-align:center" hidden></p></div></section>
+<section class="cal" id="calendar"><div class="wrap"><div class="txt"><h2 id="ch"></h2><p id="cp" aria-live="polite" style="min-height:4.7em"></p><p class="lg" style="margin-top:20px"><span><i style="background:var(--gold)"></i>Hit the daily pace</span><span><i style="background:var(--cream)"></i>Some music</span><span><i style="background:#c4dff0"></i>None logged</span></p></div>
+<div><div class="month"><button id="prev" aria-label="Previous month">‹</button><h3 id="mon"></h3><button id="next" aria-label="Next month">›</button></div><div class="grid" id="grid"></div></div></div></section>
+<section class="plain" id="line" hidden><div class="wrap"><div class="head"><h2 class="big">Hours per week</h2><div class="pick" id="pick"></div></div>
+<div class="key"><span><i style="background:var(--ink)"></i>Total</span><span><i style="background:var(--god)"></i>God-oriented</span><span><i style="background:var(--sec)"></i>Secular</span><span><i class="dash"></i>Weekly target</span></div>
+<div id="chart"></div><details><summary>Show as a table</summary><div class="scroll" id="wtable"></div></details></div></section>
+<section class="artists" id="artists"><div class="wrap"><h2 class="big">Who I've been playing</h2><div class="two" id="top"></div><p class="lg" style="margin-top:28px"><span><i style="background:var(--god);border-radius:50%"></i>God-oriented</span><span><i style="background:var(--sec);border-radius:50%"></i>Secular</span><span>A song with several artists counts for each of them.</span></p></div></section>
+<section class="plain" id="sources"><div class="wrap"><h2 class="big">Do the sources agree?</h2><p style="margin-top:16px" id="official"></p><div id="cmp"></div></div></section>
 </div></main>
+<svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--mint)" d="M0 56V30C240 -10 480 60 720 28S1200 0 1440 30V56Z"/></svg>
+<footer><div class="wrap"><div><p>Music only. Podcasts, audiobooks, and rain or sleep sounds aren't counted.</p><p><a class="pill" href="import.html">Import Spotify history</a></p></div><svg class="art" viewBox="0 0 200 200" style="--c:var(--pink)" aria-hidden="true"><use href="#tape"/></svg></div></footer>
+<button class="pill" id="ask" hidden><svg viewBox="0 0 200 200" style="--c:var(--pink)" aria-hidden="true"><use href="#tape"/></svg>Ask Tape</button>
+<div id="bot" role="dialog" aria-labelledby="bh" hidden><div class="top"><svg viewBox="0 0 200 200" style="--c:var(--pink)" aria-hidden="true"><use href="#tape"/></svg><div><h2 id="bh">Tape</h2><p>Knows the numbers. Chews the words.</p></div><button id="shut" aria-label="Close chat">×</button></div>
+<div id="log" aria-live="polite"></div><div id="chips"></div><form id="say"><input id="q" aria-label="Your question" placeholder="Ask about the music" autocomplete="off" maxlength="200"><button class="pill">Send</button></form></div>
+<script src="tape.js"></script>
 <script>
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
-const num=n=>Math.round(n).toLocaleString("en-GB"), hrs=m=>(m/60).toFixed(1), DAY=864e5;
-const D=s=>new Date(s+"T12:00:00Z"), iso=d=>d.toISOString().slice(0,10), dt=(s,y)=>D(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC",...(y&&{year:"numeric"})});
-// One resist pattern per month, drawn on a 40 by 40 patch.
-const ring=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`, dot=(x,y,r)=>`<circle class="s" cx="${x}" cy="${y}" r="${r}"/>`, P=d=>`<path d="${d}"/>`, each=(a,f)=>a.map(f).join("");
-const MOTIF=[
- ring(20,20,16)+ring(20,20,10.5)+ring(20,20,5),
- P("M0 10L10 0M0 20L20 0M0 30L30 0M0 40L40 0M10 40L40 10M20 40L40 20M30 40L40 30"),
- P("M20 20C8 18 4 10 4 4C10 4 18 8 20 20C32 18 36 10 36 4C30 4 22 8 20 20C22 32 30 36 36 36C36 30 32 22 20 20C18 32 10 36 4 36C4 30 8 22 20 20"),
- each([7,20,33],y=>each([7,20,33],x=>dot(x,y,3.2)))+each([13.5,26.5],y=>each([13.5,26.5],x=>dot(x,y,1.6))),
- P("M20 3L37 20L20 37L3 20ZM20 11L29 20L20 29L11 20Z")+dot(20,20,2.5),
- each([7,16,25,34],y=>P(`M0 ${y}Q5 ${y-7} 10 ${y}T20 ${y}T30 ${y}T40 ${y}`)),
- each([13,26,39],y=>P(`M0 ${y}L6.7 ${y-10}L13.3 ${y}L20 ${y-10}L26.7 ${y}L33.3 ${y-10}L40 ${y}`)),
- P("M0 14A14 14 0 0 0 14 0M26 0A14 14 0 0 0 40 14M40 26A14 14 0 0 0 26 40M14 40A14 14 0 0 0 0 26M20 11V29M11 20H29"),
- P("M4 4H36V36H4ZM11 11H29V29H11Z")+dot(20,20,4),
- P("M20 20V2M20 20V38M20 20H2M20 20H38M20 20L7 7M20 20L33 33M20 20L33 7M20 20L7 33")+ring(20,20,6),
- each([0,13.3,26.6],y=>P(`M0 ${y}A6.7 6.7 0 0 0 13.3 ${y}A6.7 6.7 0 0 0 26.6 ${y}A6.7 6.7 0 0 0 40 ${y}`)),
- P("M10 0V40M30 0V40M10 6H30M10 15H30M10 24H30M10 33H30")+each([8,20,32],y=>dot(4,y,1.8)+dot(36,y,1.8))];
-
-fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(show).catch(e=>{console.error(e);$("updated").textContent="Couldn't load the data. Check the latest run in the repo's Actions tab."});
+const num=n=>Math.round(n).toLocaleString("en-GB"), hrs=m=>(m/60).toFixed(1), h1=m=>hrs(m).replace(".0",""), DAY=864e5;
+const D=s=>new Date(s+"T12:00:00Z"), dt=(s,y)=>D(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC",...(y&&{year:"numeric"})});
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(show).catch(e=>{console.error(e);$("head").textContent="Couldn't load the data";$("updated").textContent="Check the latest run in the repo's Actions tab."});
 function show(d){
-  if(!d.updated){$("updated").textContent="No data yet. Run the workflow from the repo's Actions tab.";return}
-  $("app").hidden=false;$("updated").textContent="Updated "+new Date(d.updated).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:d.config.timezone});
-  const c=d.config, days=c.target_year%4?365:366, weekTotal=c.target_total_minutes/days*7;
-  const say=w=>w.total<1?"no music logged":`${hrs(w.total)} hours of music, ${w.faith>=w.total-.5?"all":hrs(w.faith)} of ${w.faith>=w.total-.5?"it":"them"} about God`;
-  const last=d.weeks.at(-1);
-  $("head").textContent=last?`Last week: ${say(last)}`:`This week so far: ${say(d.this_week)}`;
-  cloth(d,c,weekTotal,say);
-  $("fullat").textContent=`A full patch is ${hrs(weekTotal)} hours`;
+  if(!d.updated){$("head").textContent="No data yet";$("updated").textContent="Run the workflow from the repo's Actions tab.";return}
+  $("app").hidden=false;
+  const c=d.config, days=c.target_year%4?365:366, full=c.target_total_minutes/days*7, last=d.weeks.at(-1), before=d.weeks.at(-2);
+  const all=w=>w.total&&w.faith>=w.total-.5, now=last||d.this_week, when=last?"last week":"so far this week";
+  $("head").textContent=now.total<1?`No music logged ${when}`:`${h1(now.total)} hours of music ${when}, ${all(now)?"all of it":h1(now.faith)+" of them"} about God`;
+  $("updated").textContent="Updated "+new Date(d.updated).toLocaleString("en-GB",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:c.timezone});
+  // the story
+  const t=d.top_week.length?d.top_week:d.top_month, bits=[];
+  if(t.length){$("sh").textContent=`${t[0].artist} led the way`;
+    bits.push(`${num(t[0].minutes)} minutes ${d.top_week.length?"in the week of "+dt(d.top_week_start):"over the last 30 days"}${t[1]?`, ahead of ${t[1].artist} on ${num(t[1].minutes)}`:""}${t[2]?` and ${t[2].artist} on ${num(t[2].minutes)}`:""}.`)}
+  else $("sh").textContent="Nothing playing yet";
+  if(last&&before){const g=last.total-before.total;bits.push(Math.abs(g)<30?"About the same amount of music as the week before.":`That week had ${h1(Math.abs(g))} hours ${g>0?"more":"less"} music than the one before.`)}
+  bits.push(now.total>=full?`The weekly target is ${h1(full)} hours, and it was met.`:last?`The weekly target is ${h1(full)} hours, so it fell ${h1(full-now.total)} short.`:`The weekly target is ${h1(full)} hours.`);
+  $("sp").textContent=bits.join(" ");
+  const names=(d.top_month.length?d.top_month:[{artist:"Listening Tracker"}]).map(x=>x.artist).join("  ✽  ")+"  ✽  ";
+  $("rt").textContent=names.repeat(Math.ceil(420/names.length));
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)$("rt").innerHTML+=`<animate attributeName="startOffset" from="0" to="1480" dur="70s" repeatCount="indefinite"/>`;
   const edit=d.repo?`https://github.com/${esc(d.repo)}/edit/main/artists.txt`:"";
-  if(d.untagged.length||d.warnings.length){$("flags").hidden=false;$("flags").innerHTML=
+  if(d.untagged.length||d.warnings.length){$("flags").hidden=false;$("flags").firstChild.innerHTML=
     (d.untagged.length?`<p><b>${d.untagged.length} artist${d.untagged.length>1?"s":""} to tag:</b> ${d.untagged.slice(0,12).map(a=>`${esc(a.artist)} (${num(a.minutes)} min)`).join(", ")}${d.untagged.length>12?` and ${d.untagged.length-12} more`:""}. ${edit?`<a href="${edit}">Edit artists.txt</a>`:""}</p>`:"")+
     (d.warnings.length?`<p><b>Needs a look</b></p><ul>${d.warnings.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:"")}
-  $("ytitle").textContent=c.target_year+" targets";
-  const goal=(label,have,target,col)=>{const gap=have-target*d.year_elapsed;return `<div class="goal"><p>${label}</p><b>${num(have)} of ${num(target)} minutes</b><div class="bar"><i style="width:${Math.min(100,100*have/target)}%;background:${col}"></i>${d.year_elapsed>0&&d.year_elapsed<1?`<u style="left:${100*d.year_elapsed}%"></u>`:""}</div><p class="sub">${d.year_elapsed>0?`${num(Math.abs(gap))} minutes ${gap<0?"behind":"ahead of"} pace. The upright line is where you should be today.`:`Counting starts on 1 January ${c.target_year}.`}</p></div>`};
-  $("year").innerHTML=goal("God-oriented music",d.year.faith,c.target_faith_minutes,"var(--dye)")+goal("All music",d.year.total,c.target_total_minutes,"var(--ink)");
+  const goal=(label,have,target,col)=>{const gap=have-target*d.year_elapsed;return `<p>${label}</p><h2>${num(have)} of ${num(target)} minutes</h2><div class="bar"><i style="width:${Math.min(100,100*have/target)}%;background:${col}"></i>${d.year_elapsed>0&&d.year_elapsed<1?`<u style="left:${100*d.year_elapsed}%"></u>`:""}</div><p>${d.year_elapsed>0?`${num(Math.abs(gap))} minutes ${gap<0?"behind":"ahead of"} pace. The upright line marks today.`:`Counting starts on 1 January ${c.target_year}.`}</p>`};
+  $("g1").innerHTML=goal(`Music about God in ${c.target_year}`,d.year.faith,c.target_faith_minutes,"var(--god)");
+  $("g2").innerHTML=goal(`All music in ${c.target_year}`,d.year.total,c.target_total_minutes,"var(--ink)");
   if(d.sounds_year||d.sounds_week){$("sounds").hidden=false;$("sounds").textContent=`Rain and sleep sounds, not counted here: ${num(d.sounds_year)} minutes this year, ${num(d.sounds_week)} last week.`}
+  calendar(d,c,c.target_total_minutes/days);
+  tape(d);
   if(d.weeks.length){
     $("line").hidden=false;
     const ranges=[["Last 12 weeks",w=>w.slice(-12)],[""+c.target_year,w=>w.filter(x=>new Date(+D(x.start)+6*DAY).getUTCFullYear()==c.target_year)],["All",w=>w]];
-    let cur=0;const draw=()=>chart(ranges[cur][1](d.weeks),c,weekTotal);
+    let cur=0;const draw=()=>chart(ranges[cur][1](d.weeks),c,full);
     $("pick").innerHTML=ranges.map((r,i)=>`<button data-i="${i}" aria-pressed="${!i}">${r[0]}</button>`).join("");
     $("pick").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=+b.dataset.i;$("pick").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));draw()};
     draw();let W=innerWidth;addEventListener("resize",()=>{if(innerWidth!=W){W=innerWidth;draw()}});
   }
-  const list=(t,a)=>{const top=Math.max(1,...a.map(x=>x.minutes));return `<div><h3>${t}</h3>${a.length?`<ol>${a.map(x=>`<li><div><span>${esc(x.artist)}</span><span class="n sub">${num(x.minutes)} min</span></div><i class="${esc(x.tag)}" style="width:${100*x.minutes/top}%"></i></li>`).join("")}</ol>`:`<p class="sub">The first full week lands here on Monday.</p>`}</div>`};
-  const wk=list(d.top_week.length?`Week of ${dt(d.top_week_start)}`:"Last full week",d.top_week),mo=list("Last 30 days",d.top_month);
-  $("top").innerHTML=d.top_week.length?wk+mo:mo+wk;
+  const list=(t,a)=>`<div><h3>${t}</h3><ol>${a.map(x=>`<li><i class="${esc(x.tag)}"></i><b>${esc(x.artist)}</b><span class="n">${num(x.minutes)} min</span></li>`).join("")}</ol></div>`;
+  $("top").innerHTML=(d.top_week.length?list(`Week of ${dt(d.top_week_start)}`,d.top_week):"")+(d.top_month.length?list("Last 30 days",d.top_month):"<p>No plays logged yet.</p>")+(d.top_week.length?"":`<svg class="art" viewBox="0 0 200 200" style="--c:var(--pink);align-self:center" aria-hidden="true"><use href="#phones"/></svg>`);
   $("official").innerHTML=`The official number is <b>stats.fm</b> from ${dt(c.link_date,1)}${d.spotify_range?", with Spotify's own history before that":""}. ListenBrainz logs the same plays separately, so a gap over ${c.flag_percent}% usually means one of them missed something.${d.spotify_range?" Spotify's history has the final say for any week it covers.":""}`;
   const v=x=>x==null?"–":num(x), rows=[...d.compare].reverse(), row=r=>`<tr><td class="nw">${dt(r.start)} to ${dt(r.end)}</td><td class="n">${v(r.statsfm)}</td><td class="n">${v(r.other)}${r.typed?" (typed)":""}</td><td class="n">${v(r.spotify)}</td><td class="nw">${r.checks.map(k=>`${k.flag?"⚠ <b>":"✓ "}${k.against}: ${k.diff>0?"+":""}${num(k.diff)} (${k.pct>0?"+":""}${k.pct}%)${k.flag?"</b>":""}`).join("<br>")||"Nothing to compare"}</td><td class="why">${r.checks.filter(k=>k.why).map(k=>esc(k.why)).join("<br>")}</td></tr>`;
   const table=r=>`<div class="scroll"><table><tr><th>Week</th><th class="n">stats.fm (min)</th><th class="n">ListenBrainz</th><th class="n">Spotify</th><th>stats.fm against</th><th>Likely reason</th></tr>${r.map(row).join("")}</table></div>`;
-  $("cmp").innerHTML=rows.length?table(rows.slice(0,6))+(rows.length>6?`<details><summary>Earlier weeks</summary>${table(rows.slice(6))}</details>`:""):`<p class="sub" style="margin-top:12px">The first comparison appears on Monday.</p>`;
+  $("cmp").innerHTML=rows.length?table(rows.slice(0,6))+(rows.length>6?`<details><summary>Earlier weeks</summary>${table(rows.slice(6))}</details>`:""):`<p style="margin-top:12px">The first comparison appears on Monday.</p>`;
 }
-function cloth(d,c,full,say){
-  const Y=c.target_year, data=Object.fromEntries(d.weeks.map(w=>[w.start,w])), today=D(new Intl.DateTimeFormat("en-CA",{timeZone:c.timezone}).format(new Date(d.updated)));
-  const now=iso(new Date(+today-((today.getUTCDay()+6)%7)*DAY)); data[now]=d.this_week;
-  const strips=Array.from({length:12},()=>[]);
-  let m=new Date(Date.UTC(Y,0,1,12)); m=new Date(+m-((m.getUTCDay()+6)%7)*DAY);
-  for(;m.getUTCFullYear()<=Y;m=new Date(+m+7*DAY)){const end=new Date(+m+6*DAY);strips[end.getUTCFullYear()>Y?11:end.getUTCMonth()].push(iso(m))}
-  const all=strips.flat();
-  $("cloth").innerHTML=strips.map((s,i)=>`<div class="strip"><p>${new Date(Date.UTC(Y,i,1)).toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"})}</p>${s.map(k=>{
-    const w=data[k]||{faith:0,secular:0,untagged:0,total:0}, z=40/Math.max(full,w.total), f=w.faith*z, x=w.secular*z, u=w.untagged*z, h=f+x+u;
-    return `<svg viewBox="0 0 40 40" data-k="${k}" aria-hidden="true"><g class="m">${MOTIF[i]}</g>${h?`<clipPath id="c${k}"><rect y="${40-h}" width="40" height="${h}"/></clipPath><rect y="${40-f}" width="40" height="${f}" fill="var(--dye)"/><rect y="${40-f-x}" width="40" height="${x}" fill="var(--kola)"/><rect y="${40-h}" width="40" height="${u}" fill="var(--wax)"/><g class="r" clip-path="url(#c${k})">${MOTIF[i]}</g>`:""}</svg>`}).join("")}</div>`).join("");
-  const start=all.includes(now)?now:all.filter(k=>data[k]).at(-1)||all[0]; let at=all.indexOf(start);
-  const pick=i=>{at=Math.max(0,Math.min(all.length-1,i));const k=all[at],w=data[k],span=`${dt(k)} to ${dt(iso(new Date(+D(k)+6*DAY)))}`;
-    $("cloth").querySelectorAll("svg").forEach(s=>s.classList.toggle("on",s.dataset.k==k));
-    $("read").textContent=k==now?`${span}, so far: ${say(w)}.`:w?`${span}: ${say(w)}.`:k>now?`${span}: still to come.`:`${span}: no data.`};
-  const hit=e=>{const s=e.target.closest("svg[data-k]");if(s)pick(all.indexOf(s.dataset.k))};
-  $("cloth").onclick=hit;$("cloth").onpointerover=e=>{if(e.pointerType=="mouse")hit(e)};
-  $("cloth").onkeydown=e=>{const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(s){e.preventDefault();pick(at+s)}};
-  pick(at);
+function calendar(d,c,pace){
+  const data=d.days||{}, keys=Object.keys(data).sort(), today=new Intl.DateTimeFormat("en-CA",{timeZone:c.timezone}).format(new Date(d.updated));
+  const first=(keys[0]||today).slice(0,7), end=c.target_year+"-12"; let m=today.slice(0,7), sel=data[today]?today:keys.at(-1);
+  const shift=(k,n)=>{const x=D(k+"-01");x.setUTCMonth(x.getUTCMonth()+n);return x.toISOString().slice(0,7)};
+  const sum=k=>{const x=data[k];return x?x.faith+x.secular+x.untagged:0};
+  function draw(){
+    const a=D(m+"-01"), n=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+1,0)).getUTCDate(), inM=keys.filter(k=>k.startsWith(m)), hit=inM.filter(k=>sum(k)>=pace).length;
+    $("mon").textContent=a.toLocaleDateString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"});
+    $("ch").textContent=inM.length?`${hit} day${hit==1?"":"s"} on pace in ${a.toLocaleDateString("en-GB",{month:"long",timeZone:"UTC"})}`:`Nothing logged in ${a.toLocaleDateString("en-GB",{month:"long",timeZone:"UTC"})} yet`;
+    $("prev").disabled=m<=first;$("next").disabled=m>=end;
+    $("grid").innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<span>${x}</span>`).join("")+Array.from({length:n},(_,i)=>{const k=m+"-"+String(i+1).padStart(2,"0"),s=sum(k);return `<button data-k="${k}" aria-pressed="${k==sel}" aria-label="${dt(k)}, ${num(s)} minutes" class="${s>=pace?"hit":s?"some":""}"${i?"":` style="grid-column:${(a.getUTCDay()+6)%7+1}"`}>${i+1}</button>`}).join("");
+    const s=sel&&sel.startsWith(m)?sum(sel):null, x=data[sel];
+    $("cp").textContent=s==null?`Pick a day to see its minutes. Staying on pace takes about ${num(pace)} minutes a day.`:s?`${dt(sel)}: ${num(s)} minutes, ${x.faith>=s-1?"all":num(x.faith)} about God. Staying on pace takes about ${num(pace)} a day.`:`${dt(sel)}: ${sel>today?"still to come":"no music logged"}. Staying on pace takes about ${num(pace)} minutes a day.`;
+  }
+  $("prev").onclick=()=>{m=shift(m,-1);draw()};$("next").onclick=()=>{m=shift(m,1);draw()};
+  $("grid").onclick=e=>{const b=e.target.closest("button");if(b){sel=b.dataset.k;draw();$("grid").querySelector(`[data-k="${sel}"]`).focus()}};
+  draw();
 }
 function chart(w,c,full){
   const box=$("chart");
@@ -127,11 +155,11 @@ function chart(w,c,full){
   $("wtable").innerHTML=`<table><tr><th>Week from</th><th class="n">Total (h)</th><th class="n">God-oriented</th><th class="n">Secular</th><th class="n">Not tagged</th></tr>${[...w].reverse().map(x=>`<tr><td>${dt(x.start,1)}</td><td class="n">${hrs(x.total)}</td><td class="n">${hrs(x.faith)}</td><td class="n">${hrs(x.secular)}</td><td class="n">${hrs(x.untagged)}</td></tr>`).join("")}</table>`;
   const W=box.clientWidth,H=320,L=32,R=8,T=20,B=28,tt=full/60,tf=tt*c.target_faith_minutes/c.target_total_minutes;
   const max=Math.ceil(Math.max(tt*1.15,...w.map(x=>x.total/60))/5)*5,step=max>40?10:5,x=i=>w.length>1?L+(W-L-R)*i/(w.length-1):(L+W-R)/2,y=h=>T+(H-T-B)*(1-h/max);
-  let s="",lab="";for(let h=0;h<=max;h+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(h)}" y2="${y(h)}" stroke="var(--${h?"fold":"wax"})"/><text x="${L-8}" y="${y(h)+4}" text-anchor="end">${h}</text>`;
+  let s="",lab="";for(let h=0;h<=max;h+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(h)}" y2="${y(h)}" stroke="var(--${h?"line":"soft"})"/><text x="${L-8}" y="${y(h)+4}" text-anchor="end">${h}</text>`;
   const every=Math.ceil(w.length/Math.max(2,Math.floor((W-L)/90))),long=w.length>60;
   w.forEach((k,i)=>{if((w.length-1-i)%every==0)s+=`<text x="${x(i)}" y="${H-6}" text-anchor="${w.length==1?"middle":i==w.length-1?"end":i?"middle":"start"}">${long?D(k.start).toLocaleDateString("en-GB",{month:"short",year:"2-digit",timeZone:"UTC"}):dt(k.start)}</text>`});
-  for(const[h,n,col]of[[tt,"Total target","ink"],[tf,"God-oriented target","dye"]])s+=`<line x1="${L}" x2="${W-R}" y1="${y(h)}" y2="${y(h)}" stroke="var(--${col})" stroke-dasharray="5 5"/>`,lab+=`<text x="${L+4}" y="${y(h)+16}" style="paint-order:stroke;stroke:var(--cotton);stroke-width:5px">${n} ${h.toFixed(1)}h</text>`;
-  for(const[k,col]of[["total","ink"],["secular","kola"],["faith","dye"]]){s+=`<polyline fill="none" stroke="var(--${col})" stroke-width="2.5" stroke-linejoin="round" points="${w.map((d,i)=>x(i)+","+y(d[k]/60)).join(" ")}"/>`;const i=w.length-1;s+=`<circle cx="${x(i)}" cy="${y(w[i][k]/60)}" r="5" fill="var(--${col})" stroke="var(--cotton)" stroke-width="2"/>`}
+  for(const[h,n,col]of[[tt,"Total target","ink"],[tf,"God-oriented target","god"]])s+=`<line x1="${L}" x2="${W-R}" y1="${y(h)}" y2="${y(h)}" stroke="var(--${col})" stroke-dasharray="5 5"/>`,lab+=`<text x="${L+4}" y="${y(h)+16}" style="paint-order:stroke;stroke:var(--cream);stroke-width:5px">${n} ${h.toFixed(1)}h</text>`;
+  for(const[k,col]of[["total","ink"],["secular","sec"],["faith","god"]]){s+=`<polyline fill="none" stroke="var(--${col})" stroke-width="2.5" stroke-linejoin="round" points="${w.map((d,i)=>x(i)+","+y(d[k]/60)).join(" ")}"/>`;const i=w.length-1;s+=`<circle cx="${x(i)}" cy="${y(w[i][k]/60)}" r="5" fill="var(--${col})" stroke="var(--cream)" stroke-width="2"/>`}
   box.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly listening hours against targets. The table below has the numbers.">${s}${lab}<line id="cross" y1="${T}" y2="${H-B}" stroke="var(--soft)" visibility="hidden"/></svg><div id="tip" hidden></div>`;
   const tip=$("tip"),cross=$("cross");
   box.onpointermove=e=>{const px=e.clientX-box.getBoundingClientRect().left,i=w.length>1?Math.max(0,Math.min(w.length-1,Math.round((px-L)/(W-L-R)*(w.length-1)))):0,k=w[i];

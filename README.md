@@ -21,3 +21,7 @@ Both lists open in Notepad. Pull in GitHub Desktop before editing, because the w
 Open `import.html` on the live page, choose the `Streaming_History_Audio` files, and save the result as `data/spotify.json`. Never commit the raw Spotify files: they contain IP addresses.
 
 No API keys are needed: both sources are read from public profiles.
+
+## Tape
+
+The chatbot on the page is not real AI. It is a short list of rules in `site/tape.js` that reads the same data as the page, so it needs no key and costs nothing.

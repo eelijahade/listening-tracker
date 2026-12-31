@@ -245,6 +245,16 @@ def main():
         return [{"artist": a, "minutes": round(ms / 60000, 1), "tag": tag(a)}
                 for a, ms in sorted(t.items(), key=lambda x: -x[1])[:n]]
 
+    # Minutes for each day of the target year, for the calendar.
+    daily = {}
+    for d, rows in official.items():
+        if d >= (date(CFG["target_year"], 1, 1) - 31 * DAY).isoformat():
+            day = {"faith": 0, "secular": 0, "untagged": 0}
+            for a, ms in rows.items():
+                if tag(a) not in UNCOUNTED:
+                    day[tag(a)] += ms / 60000
+            daily[d] = {k: round(v) for k, v in day.items()}
+
     this_week = monday(today)
     weekly = defaultdict(lambda: {"faith": 0.0, "secular": 0.0, "untagged": 0.0})
     for d, rows in official.items():
@@ -293,7 +303,7 @@ def main():
     save(ROOT / "site" / "data.json", {
         "updated": datetime.now(TZ).isoformat(timespec="minutes"), "config": CFG, "weeks": weeks, "compare": compare,
         "this_week": split(lambda d: d >= this_week.isoformat()), "year": split(lambda d: d[:4] == year),
-        "year_elapsed": round(elapsed, 5),
+        "days": daily, "year_elapsed": round(elapsed, 5),
         "sounds_week": sounds(lambda d: last_mon <= d < this_week.isoformat()), "sounds_year": sounds(lambda d: d[:4] == year),
         "top_week": top(lambda d: last_mon <= d < this_week.isoformat()), "top_week_start": last_mon,
         "top_month": top(lambda d: d >= month_from),
