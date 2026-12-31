@@ -1,8 +1,8 @@
 artist,tag
-Faith Captain,
-Malcolm Rue,
-Connor Price,
-Marty,
+Faith Captain,faith
+Malcolm Rue,faith
+Connor Price,secular
+Marty,secular
 AJR,secular
 anbuu,secular
 Andy Mineo,faith
