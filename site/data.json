@@ -1,1 +1,97 @@
-{}
+{
+ "compare": [],
+ "config": {
+  "flag_percent": 10,
+  "link_date": "2027-01-01",
+  "listenbrainz_user": "onelijah",
+  "statsfm_user": "3cnh058sncbyki7odzxwhnppw",
+  "target_faith_minutes": 50000,
+  "target_total_minutes": 60000,
+  "target_year": 2027,
+  "timezone": "Europe/London"
+ },
+ "repo": "eelijahade/listening-tracker",
+ "sounds_week": 0.0,
+ "sounds_year": 0.0,
+ "spotify_range": null,
+ "this_week": {
+  "faith": 436.1,
+  "secular": 0,
+  "total": 451.5,
+  "untagged": 15.5
+ },
+ "top_month": [
+  {
+   "artist": "EmmaOMG",
+   "minutes": 158.3,
+   "tag": "faith"
+  },
+  {
+   "artist": "Nathaniel bassey",
+   "minutes": 86.3,
+   "tag": "faith"
+  },
+  {
+   "artist": "kaestrings",
+   "minutes": 72.5,
+   "tag": "faith"
+  },
+  {
+   "artist": "Joe Mettle",
+   "minutes": 33.5,
+   "tag": "faith"
+  },
+  {
+   "artist": "Sunmisola Agbebi",
+   "minutes": 24.4,
+   "tag": "faith"
+  },
+  {
+   "artist": "The OhEmGee Band",
+   "minutes": 21.0,
+   "tag": "untagged"
+  },
+  {
+   "artist": "Clergystrings",
+   "minutes": 20.1,
+   "tag": "faith"
+  },
+  {
+   "artist": "Travis Greene",
+   "minutes": 19.7,
+   "tag": "faith"
+  },
+  {
+   "artist": "Chandler Moore",
+   "minutes": 17.4,
+   "tag": "faith"
+  },
+  {
+   "artist": "The OhEmGee Choir",
+   "minutes": 16.6,
+   "tag": "untagged"
+  }
+ ],
+ "top_week": [],
+ "top_week_start": "2026-12-21",
+ "untagged": [
+  {
+   "artist": "Faith Captain",
+   "minutes": 11
+  },
+  {
+   "artist": "Malcolm Rue",
+   "minutes": 4
+  }
+ ],
+ "updated": "2026-12-31T19:47+00:00",
+ "warnings": [],
+ "weeks": [],
+ "year": {
+  "faith": 0,
+  "secular": 0,
+  "total": 0,
+  "untagged": 0
+ },
+ "year_elapsed": 0.0
+}
