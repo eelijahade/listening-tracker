@@ -281,9 +281,7 @@
  "top_week_start": "2026-12-21",
  "untagged": [],
  "updated": "2026-12-31T20:47+00:00",
- "warnings": [
-  "ListenBrainz didn't answer this time (unreadable reply), so its numbers may be out of date. The next run tries again and catches up."
- ],
+ "warnings": [],
  "weeks": [],
  "year": {
   "faith": 0,
