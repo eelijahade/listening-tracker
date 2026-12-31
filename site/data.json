@@ -10,6 +10,13 @@
   "target_year": 2027,
   "timezone": "Europe/London"
  },
+ "days": {
+  "2026-12-31": {
+   "faith": 452,
+   "secular": 0,
+   "untagged": 0
+  }
+ },
  "repo": "eelijahade/listening-tracker",
  "sounds_week": 0.0,
  "sounds_year": 0.0,
@@ -75,7 +82,7 @@
  "top_week": [],
  "top_week_start": "2026-12-21",
  "untagged": [],
- "updated": "2026-12-31T20:01+00:00",
+ "updated": "2026-12-31T20:10+00:00",
  "warnings": [],
  "weeks": [],
  "year": {
