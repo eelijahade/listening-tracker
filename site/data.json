@@ -6,19 +6,29 @@
    4
   ],
   "Anendlessocean": [
-   3,
+   5,
    0,
-   3
+   5
+  ],
+  "Bethel Music": [
+   11,
+   0,
+   11
   ],
   "Brandon Lake": [
    10,
    0,
    10
   ],
-  "Chandler Moore": [
-   17,
+  "CeCe Winans": [
+   11,
    0,
-   17
+   11
+  ],
+  "Chandler Moore": [
+   33,
+   0,
+   33
   ],
   "Chris Brown": [
    10,
@@ -29,6 +39,11 @@
    20,
    0,
    20
+  ],
+  "Cody Carnes": [
+   9,
+   0,
+   9
   ],
   "Dasola Akinbule": [
    10,
@@ -55,6 +70,11 @@
    0,
    10
   ],
+  "Eli Soares": [
+   4,
+   0,
+   4
+  ],
   "EmmaOMG": [
    158,
    0,
@@ -75,10 +95,15 @@
    0,
    16
   ],
-  "Joe Mettle": [
-   34,
+  "Jenn Johnson": [
+   11,
    0,
-   34
+   11
+  ],
+  "Joe Mettle": [
+   43,
+   0,
+   43
   ],
   "Jumoke Oshoboke": [
    7,
@@ -100,6 +125,11 @@
    0,
    4
   ],
+  "Maverick City Music": [
+   9,
+   0,
+   9
+  ],
   "Micah Stampley": [
    6,
    0,
@@ -111,14 +141,14 @@
    11
   ],
   "Nathaniel bassey": [
-   86,
+   110,
    0,
-   86
+   110
   ],
   "Oba": [
-   7,
+   15,
    0,
-   7
+   15
   ],
   "Onos Ariyo": [
    2,
@@ -129,6 +159,11 @@
    24,
    0,
    24
+  ],
+  "Terrian": [
+   4,
+   0,
+   4
   ],
   "The Belonging Co": [
    16,
@@ -174,7 +209,7 @@
  },
  "days": {
   "2026-12-31": {
-   "faith": 452,
+   "faith": 502,
    "secular": 0,
    "untagged": 0
   }
@@ -185,9 +220,9 @@
  "sounds_year": 0.0,
  "spotify_range": null,
  "this_week": {
-  "faith": 451.5,
+  "faith": 502.0,
   "secular": 0,
-  "total": 451.5,
+  "total": 502.0,
   "untagged": 0
  },
  "top_month": [
@@ -198,7 +233,7 @@
   },
   {
    "artist": "Nathaniel bassey",
-   "minutes": 86.3,
+   "minutes": 110.4,
    "tag": "faith"
   },
   {
@@ -208,7 +243,12 @@
   },
   {
    "artist": "Joe Mettle",
-   "minutes": 33.5,
+   "minutes": 42.6,
+   "tag": "faith"
+  },
+  {
+   "artist": "Chandler Moore",
+   "minutes": 33.4,
    "tag": "faith"
   },
   {
@@ -232,11 +272,6 @@
    "tag": "faith"
   },
   {
-   "artist": "Chandler Moore",
-   "minutes": 17.4,
-   "tag": "faith"
-  },
-  {
    "artist": "The OhEmGee Choir",
    "minutes": 16.6,
    "tag": "faith"
@@ -245,7 +280,7 @@
  "top_week": [],
  "top_week_start": "2026-12-21",
  "untagged": [],
- "updated": "2026-12-31T20:30+00:00",
+ "updated": "2026-12-31T20:36+00:00",
  "warnings": [],
  "weeks": [],
  "year": {
