@@ -114,16 +114,25 @@ def pull_statsfm(today):
         for a in get_json(f"{api}/artists/list?ids={','.join(need[i:i + 25])}")["items"]:
             names[str(a["id"])] = a["name"]
         time.sleep(0.3)
-    plays = []
+    plays, songs = [], {}
     for s in raw.values():
-        day = datetime.fromisoformat(s["endTime"].replace("Z", "+00:00")).astimezone(TZ).date().isoformat()
+        when = datetime.fromisoformat(s["endTime"].replace("Z", "+00:00")).astimezone(TZ)
+        day = when.date().isoformat()
         artists = [names.get(str(a), f"Unknown artist {a}") for a in s["artistIds"]] or ["Unknown artist"]
         # Guests named in the title go last, so the main artist is the one flagged for tagging.
         guests = s["trackName"].casefold().partition("feat")[2]
         artists.sort(key=lambda a: bool(guests) and a.casefold().replace(" ", "") in guests.replace(" ", ""))
-        plays.append((day, artists, s["playedMs"] or 0, 0))
+        ms = s["playedMs"] or 0
+        plays.append((day, artists, ms, 0))
+        # Songs and hours aren't on the page. scripts/recap.py uses them for the quarterly round-up.
+        log = songs.setdefault(day, {"songs": {}, "hours": {}})
+        row = log["songs"].setdefault(SEP.join([s["trackName"].replace(SEP, " / "), *artists]), [0, 0])
+        row[0] += ms
+        row[1] += 1
+        log["hours"][f"{when.hour:02}"] = log["hours"].get(f"{when.hour:02}", 0) + ms
     store = merge(store, plays, start)
     save(DATA / "statsfm.json", store)
+    save(DATA / "songs.json", load("songs.json", {}) | {d: v for d, v in songs.items() if d >= start.isoformat()})
     save(DATA / "artist_names.json", names)
     return store
 

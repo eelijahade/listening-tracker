@@ -25,3 +25,7 @@ No API keys are needed: both sources are read from public profiles.
 ## Tape
 
 The chatbot on the page is not real AI. It is a short list of rules in `site/tape.js` that reads the same data as the page, so it needs no key and costs nothing.
+
+## Quarterly round-up
+
+`python3 scripts/recap.py 2027 1` prints the numbers for January to March 2027: top artists, top songs, best days, minutes against target. Leave out the last number for the whole year. It only reads saved data.
