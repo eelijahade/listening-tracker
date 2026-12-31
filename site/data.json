@@ -46,14 +46,14 @@
    9
   ],
   "Dasola Akinbule": [
-   10,
+   21,
    0,
-   10
+   21
   ],
   "Dunsin Oyekan": [
-   10,
+   21,
    0,
-   10
+   21
   ],
   "EJ Newton": [
    9,
@@ -141,9 +141,9 @@
    11
   ],
   "Nathaniel bassey": [
-   122,
+   133,
    0,
-   122
+   133
   ],
   "Oba": [
    15,
@@ -209,7 +209,7 @@
  },
  "days": {
   "2026-12-31": {
-   "faith": 514,
+   "faith": 524,
    "secular": 0,
    "untagged": 0
   }
@@ -220,9 +220,9 @@
  "sounds_year": 0.0,
  "spotify_range": null,
  "this_week": {
-  "faith": 513.7,
+  "faith": 524.1,
   "secular": 0,
-  "total": 513.7,
+  "total": 524.1,
   "untagged": 0
  },
  "top_month": [
@@ -233,7 +233,7 @@
   },
   {
    "artist": "Nathaniel bassey",
-   "minutes": 122.1,
+   "minutes": 132.5,
    "tag": "faith"
   },
   {
@@ -262,26 +262,28 @@
    "tag": "faith"
   },
   {
+   "artist": "Dunsin Oyekan",
+   "minutes": 20.8,
+   "tag": "faith"
+  },
+  {
+   "artist": "Dasola Akinbule",
+   "minutes": 20.8,
+   "tag": "untagged"
+  },
+  {
    "artist": "Clergystrings",
    "minutes": 20.1,
-   "tag": "faith"
-  },
-  {
-   "artist": "Travis Greene",
-   "minutes": 19.7,
-   "tag": "faith"
-  },
-  {
-   "artist": "The OhEmGee Choir",
-   "minutes": 16.6,
    "tag": "faith"
   }
  ],
  "top_week": [],
  "top_week_start": "2026-12-21",
  "untagged": [],
- "updated": "2026-12-31T20:47+00:00",
- "warnings": [],
+ "updated": "2026-12-31T20:50+00:00",
+ "warnings": [
+  "ListenBrainz didn't answer this time (unreadable reply), so its numbers may be out of date. The next run tries again and catches up."
+ ],
  "weeks": [],
  "year": {
   "faith": 0,
