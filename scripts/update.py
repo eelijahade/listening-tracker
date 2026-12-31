@@ -39,7 +39,7 @@ def epoch(d):
     return int(datetime(d.year, d.month, d.day, tzinfo=TZ).timestamp())
 
 
-def get_json(url, tries=4):
+def get_json(url, tries=6):
     err = "no response"
     for n in range(tries):
         try:
@@ -51,7 +51,7 @@ def get_json(url, tries=4):
             if e.code in (400, 401, 403, 404):
                 break
         except (urllib.error.URLError, TimeoutError, ValueError) as e:
-            err = type(e).__name__
+            err = "unreadable reply" if isinstance(e, ValueError) else type(e).__name__
         time.sleep(2 ** n)
     raise RuntimeError(err)
 
@@ -124,7 +124,7 @@ def pull_listenbrainz():
             before = page[-1]["listened_at"]
             time.sleep(0.5)
     except (RuntimeError, KeyError, TypeError) as e:
-        warnings.append(f"ListenBrainz didn't answer ({e}). Check the username, or type totals into data/manual_check.txt.")
+        warnings.append(f"ListenBrainz didn't answer this time ({e}), so its numbers may be out of date. The next run tries again and catches up.")
         return store
     rows, seen = [], set()
     for x in listens:
