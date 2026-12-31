@@ -1,0 +1,7 @@
+# Raw Spotify exports contain IP addresses. Never commit them.
+Streaming_History*
+endsong*
+my_spotify_data*
+*.zip
+__pycache__/
+.DS_Store

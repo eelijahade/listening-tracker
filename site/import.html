@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Import Spotify history</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:620px;margin:0 auto;padding:32px 16px}
+input,button{font:inherit}button{padding:8px 16px}#out{margin:24px 0;white-space:pre-line}
+</style></head><body>
+<p><a href="./">Back to the tracker</a></p>
+<h1>Import Spotify history</h1>
+<p>Choose every <b>Streaming_History_Audio</b> file from your Spotify download. They're read in this browser and not uploaded anywhere. The saved file holds only daily minutes per artist, with no IP addresses, devices or play times.</p>
+<input type="file" id="files" accept=".json,application/json" multiple aria-label="Spotify history files">
+<div id="out" role="status"></div>
+<button id="dl" hidden>Save spotify.json</button>
+<script>
+const TZ="Europe/London", out=document.getElementById("out"), dl=document.getElementById("dl");
+const fmt=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}), cache={};
+const dayOf=ts=>cache[ts.slice(0,13)]??=fmt.format(new Date(ts));
+let result=null;
+document.getElementById("files").onchange=async e=>{
+  dl.hidden=true; result=null; out.textContent="Reading...";
+  try{
+    const days={}, seen=new Set(); let music=0, other=0, ms=0;
+    for(const f of e.target.files){
+      const rows=JSON.parse(await f.text());
+      if(!Array.isArray(rows)) throw new Error(f.name+" isn't a streaming history file.");
+      if(rows.length && !("ms_played" in rows[0])) throw new Error(f.name+" isn't from the extended streaming history. The basic account data mixes podcasts in with music, so it can't be used.");
+      for(const r of rows){
+        const artist=r.master_metadata_album_artist_name;
+        if(!artist||r.spotify_episode_uri||r.episode_name||r.audiobook_uri||r.audiobook_title){other++;continue}
+        const id=r.ts+"|"+r.spotify_track_uri+"|"+r.ms_played;
+        if(seen.has(id)) continue; seen.add(id);
+        if(!r.ms_played) continue;
+        const row=((days[dayOf(r.ts)]??={})[artist]??=[0,0]);
+        row[0]+=r.ms_played; row[1]++; music++; ms+=r.ms_played;
+      }
+    }
+    const k=Object.keys(days).sort();
+    if(!k.length) throw new Error("No music plays found in those files.");
+    result={days:Object.fromEntries(k.map(d=>[d,days[d]]))};
+    out.textContent=`${music.toLocaleString()} music plays, ${Math.round(ms/60000).toLocaleString()} minutes, ${k[0]} to ${k.at(-1)}.\n${other.toLocaleString()} podcast, audiobook or unnamed plays left out.\n\nSave this file into the data folder of your repo, then commit and push.`;
+    dl.hidden=false;
+  }catch(err){out.textContent="Couldn't import: "+err.message}
+};
+dl.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(result)],{type:"application/json"}));a.download="spotify.json";a.click()};
+</script></body></html>

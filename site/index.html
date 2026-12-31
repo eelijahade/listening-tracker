@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listening Tracker</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--faith:#257de0;--sec:#f47230;--edge:rgba(11,11,11,.1);--track:#e7e7e7}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--faith:#338ced;--sec:#e76624;--edge:rgba(255,255,255,.1);--track:#303030}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;line-height:1.2;margin:0}h2{font-size:17px;margin:0 0 4px}h3{font-size:14px;margin:0 0 8px}
+p{margin:0}.sub{color:var(--ink2);font-size:14px}a{color:inherit}
+section{background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:20px;margin-top:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.big{font-size:32px;font-weight:600;line-height:1.2;margin-top:4px}
+.bar{height:8px;border-radius:4px;background:var(--track);margin:12px 0 8px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;min-width:2px}.bar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.pick button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--edge);background:none;color:var(--ink2);border-radius:6px;cursor:pointer}
+.pick button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--ink2)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin:12px 0 4px}.key i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.key .dash{background:none;border-top:2px dashed var(--ink2);height:0}
+#chart{position:relative}svg{display:block;width:100%;overflow:visible}svg text{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}
+#tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--axis);border-radius:6px;padding:8px 12px;font-size:13px;white-space:nowrap;top:0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--grid);vertical-align:top}th{color:var(--ink2);font-weight:500;border:0;white-space:nowrap}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.why{min-width:220px;color:var(--ink2);font-size:13px}.nw{white-space:nowrap}
+ol{list-style:none;margin:0;padding:0}ol li{display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--grid)}ol li:first-child{border:0}ol span:nth-child(2){flex:1;overflow-wrap:anywhere}ol .n{color:var(--ink2)}
+.dot{width:8px;height:8px;border-radius:50%;margin-top:8px;flex:none;background:var(--axis)}.faith{background:var(--faith)}.secular{background:var(--sec)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--ink2);font-size:14px}ul{margin:8px 0 0;padding-left:20px}
+[hidden]{display:none!important}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Listening Tracker</h1><p class="sub" id="updated">Loading...</p>
+<div id="app" hidden>
+<section id="flags" hidden></section>
+<section><h2 id="ytitle"></h2><div class="two" id="year"></div><p class="sub" id="sounds" style="margin-top:16px" hidden></p></section>
+<section><div class="head"><div><h2>Hours per week</h2><p class="sub" id="now"></p></div><div class="pick" id="pick"></div></div>
+<div class="key"><span><i style="background:var(--ink2)"></i>Total</span><span><i style="background:var(--faith)"></i>God-oriented</span><span><i style="background:var(--sec)"></i>Secular</span><span><i class="dash"></i>Weekly target</span></div>
+<div id="chart"></div><details><summary>Show as a table</summary><div class="scroll" id="wtable"></div></details></section>
+<section><h2>Top artists</h2><p class="sub">A collaboration counts for each artist on it.</p><div class="two" id="top" style="margin-top:12px"></div></section>
+<section><h2>Do the sources agree?</h2><p class="sub" id="official"></p><div class="scroll" id="cmp"></div></section>
+<p class="sub" style="margin-top:16px">Music only. Podcasts, audiobooks, and rain or sleep sounds aren't counted. <a href="import.html">Import Spotify history</a></p>
+</div></main>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const num=n=>Math.round(n).toLocaleString("en-GB"), hrs=m=>(m/60).toFixed(1);
+const D=s=>new Date(s+"T12:00:00Z"), dt=(s,y)=>D(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC",...(y&&{year:"numeric"})});
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(show).catch(()=>$("updated").textContent="Couldn't load the data. Check the latest run in the repo's Actions tab.");
+function show(d){
+  if(!d.updated){$("updated").textContent="No data yet. Run the workflow from the repo's Actions tab.";return}
+  $("app").hidden=false;$("updated").textContent="Updated "+new Date(d.updated).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:d.config.timezone});
+  const c=d.config, edit=d.repo?`https://github.com/${esc(d.repo)}/edit/main/artists.csv`:"";
+  if(d.untagged.length||d.warnings.length){$("flags").hidden=false;$("flags").innerHTML=
+    (d.untagged.length?`<h2>⚑ ${d.untagged.length} artist${d.untagged.length>1?"s":""} to tag</h2><p class="sub">Their minutes count towards the total, but not as God-oriented until tagged. ${edit?`<a href="${edit}">Edit artists.csv</a>`:""}</p><p style="margin-top:8px">${d.untagged.slice(0,12).map(a=>`${esc(a.artist)} (${num(a.minutes)} min)`).join(", ")}${d.untagged.length>12?` and ${d.untagged.length-12} more`:""}</p>`:"")+
+    (d.warnings.length?`<h2 style="margin-top:${d.untagged.length?16:0}px">⚠ Needs a look</h2><ul>${d.warnings.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:"")}
+  $("ytitle").textContent=c.target_year+" targets";
+  const goal=(label,have,target,col)=>{const pace=target*d.year_elapsed,gap=have-pace;return `<div style="margin-top:12px"><p>${label}</p><p class="big">${num(have)} min</p><div class="bar"><i style="width:${Math.min(100,100*have/target)}%;background:${col}"></i>${d.year_elapsed>0&&d.year_elapsed<1?`<b style="left:${100*d.year_elapsed}%"></b>`:""}</div><p class="sub">${(100*have/target).toFixed(1)}% of ${num(target)}${d.year_elapsed>0?`. ${num(Math.abs(gap))} min ${gap<0?"behind":"ahead of"} pace`:""}</p></div>`};
+  $("year").innerHTML=goal("All music",d.year.total,c.target_total_minutes,"var(--ink2)")+goal("God-oriented",d.year.faith,c.target_faith_minutes,"var(--faith)");
+  if(d.sounds_year||d.sounds_week){$("sounds").hidden=false;$("sounds").textContent=`Rain and sleep sounds, not counted above: ${num(d.sounds_year)} min this year, ${num(d.sounds_week)} min last week`}
+  $("now").textContent=`This week so far: ${hrs(d.this_week.total)} hours, ${hrs(d.this_week.faith)} God-oriented`;
+  const ranges={"Last 12 weeks":w=>w.slice(-12),[c.target_year]:w=>w.filter(x=>new Date(+D(x.start)+6*864e5).getUTCFullYear()==c.target_year),"All":w=>w};
+  let cur="Last 12 weeks";
+  const draw=()=>{$("pick").innerHTML=Object.keys(ranges).sort((a,b)=>(a=="Last 12 weeks"?-1:b=="Last 12 weeks"?1:0)).map(k=>`<button aria-pressed="${k==cur}" data-k="${k}">${k}</button>`).join(" ");
+    $("pick").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;draw()});chart(ranges[cur](d.weeks),c)};
+  draw();addEventListener("resize",draw);
+  const list=(t,a)=>`<div><h3>${t}</h3>${a.length?`<ol>${a.map(x=>`<li><span class="dot ${x.tag||""}" title="${esc(x.tag||"")}"></span><span>${esc(x.artist)}</span><span class="n">${x.minutes==null?"":num(x.minutes)+" min"}</span></li>`).join("")}</ol>`:`<p class="sub">Nothing logged.</p>`}</div>`;
+  $("top").innerHTML=list("Last full week, from "+dt(d.top_week_start),d.top_week)+list("Last 30 days",d.top_month);
+  $("official").innerHTML=`<b>Official number: stats.fm</b> from ${dt(c.link_date,1)}${d.spotify_range?`, and Spotify's own history before that`:""}. It gives the minutes and artists for every play it logs, which the God-oriented split needs. ListenBrainz is the cross-check. Both get plays from Spotify, so Spotify’s own history is the final check when it covers the week. Gaps over ${c.flag_percent}% are flagged.`;
+  const v=x=>x==null?"–":num(x), rows=[...d.compare].reverse();
+  $("cmp").innerHTML=rows.length?`<table><tr><th>Week</th><th class="n">stats.fm (min)</th><th class="n">ListenBrainz</th><th class="n">Spotify</th><th>stats.fm against</th><th>Note</th></tr>${rows.map(r=>`<tr><td class="nw">${dt(r.start)} to ${dt(r.end)}</td><td class="n">${v(r.statsfm)}</td><td class="n">${v(r.other)}${r.typed?" (typed)":""}</td><td class="n">${v(r.spotify)}</td><td class="nw">${r.checks.map(k=>`${k.flag?"⚠ <b>":"✓ "}${k.against}: ${k.diff>0?"+":""}${num(k.diff)} (${k.pct>0?"+":""}${k.pct}%)${k.flag?"</b>":""}`).join("<br>")||"Nothing to compare"}</td><td class="why">${r.checks.filter(k=>k.why).map(k=>esc(k.why)).join("<br>")}</td></tr>`).join("")}</table>`:`<p style="margin-top:12px">The first comparison appears after the first full week.</p>`;
+}
+function chart(w,c){
+  const box=$("chart");if(!w.length){box.innerHTML=`<p style="padding:32px 0">The chart starts after the first full week.</p>`;$("wtable").innerHTML="";return}
+  $("wtable").innerHTML=`<table><tr><th>Week from</th><th class="n">Total (h)</th><th class="n">God-oriented</th><th class="n">Secular</th><th class="n">Untagged</th></tr>${[...w].reverse().map(x=>`<tr><td>${dt(x.start,1)}</td><td class="n">${hrs(x.total)}</td><td class="n">${hrs(x.faith)}</td><td class="n">${hrs(x.secular)}</td><td class="n">${hrs(x.untagged)}</td></tr>`).join("")}</table>`;
+  const W=box.clientWidth,H=300,L=32,R=8,T=20,B=28,days=c.target_year%4?365:366,tt=c.target_total_minutes/60/days*7,tf=c.target_faith_minutes/60/days*7;
+  const max=Math.ceil(Math.max(tt*1.15,...w.map(x=>x.total/60))/5)*5,step=max>40?10:5,x=i=>w.length>1?L+(W-L-R)*i/(w.length-1):(L+W-R)/2,y=h=>T+(H-T-B)*(1-h/max);
+  let s="";for(let h=0;h<=max;h+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(h)}" y2="${y(h)}" stroke="var(--${h?"grid":"axis"})"/><text x="${L-8}" y="${y(h)+4}" text-anchor="end">${h}</text>`;
+  const every=Math.ceil(w.length/Math.max(2,Math.floor((W-L)/90))),long=w.length>60;w.forEach((k,i)=>{if((w.length-1-i)%every==0&&(x(i)>L+12||w.length==1||i==0))s+=`<text x="${x(i)}" y="${H-6}" text-anchor="${w.length>1&&i==w.length-1?"end":i==0&&w.length>1?"start":"middle"}">${long?D(k.start).toLocaleDateString("en-GB",{month:"short",year:"2-digit",timeZone:"UTC"}):dt(k.start)}</text>`});
+  let lab="";for(const[h,n,col]of[[tt,"Total target","ink2"],[tf,"God-oriented target","faith"]])s+=`<line x1="${L}" x2="${W-R}" y1="${y(h)}" y2="${y(h)}" stroke="var(--${col})" stroke-dasharray="5 4"/>`,lab+=`<text x="${L+4}" y="${y(h)-5}" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">${n} ${h.toFixed(1)}h</text>`;
+  const S=[["total","ink2"],["secular","sec"],["faith","faith"]];
+  for(const[k,col]of S){s+=`<polyline fill="none" stroke="var(--${col})" stroke-width="2" stroke-linejoin="round" points="${w.map((d,i)=>x(i)+","+y(d[k]/60)).join(" ")}"/>`;const i=w.length-1;s+=`<circle cx="${x(i)}" cy="${y(w[i][k]/60)}" r="4" fill="var(--${col})" stroke="var(--card)" stroke-width="2"/>`}
+  box.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly listening hours against targets. The table below has the numbers.">${s}${lab}<line id="cross" y1="${T}" y2="${H-B}" stroke="var(--axis)" visibility="hidden"/></svg><div id="tip" hidden></div>`;
+  const tip=$("tip"),cross=$("cross");
+  box.onpointermove=e=>{const px=e.clientX-box.getBoundingClientRect().left,i=w.length>1?Math.max(0,Math.min(w.length-1,Math.round((px-L)/(W-L-R)*(w.length-1)))):0,k=w[i];
+    cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("visibility","visible");tip.hidden=false;
+    tip.innerHTML=`<b>Week from ${dt(k.start,1)}</b><br>Total ${hrs(k.total)}h<br>God-oriented ${hrs(k.faith)}h<br>Secular ${hrs(k.secular)}h${k.untagged?`<br>Untagged ${hrs(k.untagged)}h`:""}`;
+    tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(i)>W/2?x(i)-tip.offsetWidth-12:x(i)+12))+"px"};
+  box.onpointerleave=()=>{tip.hidden=true;cross.setAttribute("visibility","hidden")};
+}
+</script></body></html>
