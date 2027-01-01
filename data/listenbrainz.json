@@ -1,8 +1,8 @@
 {
  "2026-12-31": {
   "Anendlessocean": [
-   163266,
-   1,
+   326532,
+   2,
    0
   ],
   "Bethel Music | Jenn Johnson | CeCe Winans": [
@@ -31,38 +31,38 @@
    0
   ],
   "EmmaOMG": [
-   1163940,
-   4,
-   0
-  ],
-  "EmmaOMG | The OhEmGee Band": [
-   1262000,
-   1,
-   0
-  ],
-  "EmmaOMG | The OhEmGee Choir": [
-   4197035,
+   1454925,
    5,
    0
   ],
+  "EmmaOMG | The OhEmGee Band": [
+   2524000,
+   2,
+   0
+  ],
+  "EmmaOMG | The OhEmGee Choir": [
+   6259616,
+   8,
+   0
+  ],
   "EmmaOMG | The OhEmGee Choir | Pelumi Deborah | BBO": [
-   826096,
-   1,
+   1652192,
+   2,
    0
   ],
   "EmmaOMG | The OhEmGee Choir | Pelumi Deborah | BBO | Love Abolade | Daniel Alan | Toby Davyd | Glorifaya | OkikiOluwalarami | Yimika | KHEMMIESINGS": [
-   3369720,
-   3,
+   4492960,
+   4,
    0
   ],
   "Faith Captain": [
-   662101,
-   1,
+   1324202,
+   2,
    0
   ],
   "Joe Mettle | Nathaniel Bassey": [
-   545576,
-   1,
+   1091152,
+   2,
    0
   ],
   "Joe Mettle | Sunmisola Agbebi": [
@@ -71,47 +71,57 @@
    0
   ],
   "Lawrence Oyor": [
-   357208,
-   1,
+   714416,
+   2,
    0
   ],
   "Malcolm Rue | A Tribe Apart": [
-   266750,
+   533500,
+   2,
+   0
+  ],
+  "Maverick City Music | Cody Carnes | Chandler Moore": [
+   524757,
    1,
    0
   ],
   "Nathaniel Bassey": [
-   2325451,
-   4,
+   4650902,
+   8,
    0
   ],
   "Nathaniel Bassey | Chandler Moore | O/B/A": [
-   436324,
-   1,
+   872648,
+   2,
    0
   ],
   "Nathaniel Bassey | Dunsin Oyekan | Dasola Akinbule": [
-   625166,
-   1,
+   1250332,
+   2,
    0
   ],
   "Nathaniel Bassey | Love Song": [
-   337221,
-   1,
+   674442,
+   2,
    0
   ],
   "Nathaniel Bassey | Micah Stampley": [
-   368081,
-   1,
+   736162,
+   2,
    0
   ],
   "Nathaniel Bassey | Onos Ariyo": [
-   119093,
-   1,
+   238186,
+   2,
    0
   ],
   "Nathaniel Bassey | Unwana Bassey | Jumoke Oshoboke": [
-   423576,
+   847152,
+   2,
+   0
+  ],
+  "Terrian | Eli Soares": [
+   253253,
    1,
    0
   ],
@@ -126,8 +136,35 @@
    0
   ],
   "kaestrings": [
-   3753524,
-   7,
+   5307150,
+   10,
+   0
+  ]
+ },
+ "2027-01-01": {
+  "EJ Newton | Great Grace Music": [
+   270000,
+   1,
+   0
+  ],
+  "Ebuka Songs | Moses Bliss": [
+   648235,
+   1,
+   0
+  ],
+  "Elevation Worship | Maverick City Music | Chandler Moore | Naomi Raine": [
+   598994,
+   1,
+   0
+  ],
+  "Joe Mettle | Sunmisola Agbebi": [
+   733160,
+   1,
+   0
+  ],
+  "kaestrings": [
+   1099949,
+   2,
    0
   ]
  }

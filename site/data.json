@@ -1,49 +1,49 @@
 {
  "artists": {
   "A Tribe Apart": [
-   4,
-   0,
-   4
-  ],
-  "Anendlessocean": [
-   5,
-   0,
-   5
-  ],
-  "Bethel Music": [
-   11,
-   0,
-   11
-  ],
-  "Brandon Lake": [
-   10,
-   0,
-   10
-  ],
-  "CeCe Winans": [
-   11,
-   0,
-   11
-  ],
-  "Chandler Moore": [
-   33,
-   0,
-   33
-  ],
-  "Chris Brown": [
-   10,
-   0,
-   10
-  ],
-  "Clergystrings": [
-   20,
-   0,
-   20
-  ],
-  "Cody Carnes": [
    9,
    0,
    9
+  ],
+  "Anendlessocean": [
+   8,
+   3,
+   8
+  ],
+  "Bethel Music": [
+   21,
+   11,
+   21
+  ],
+  "Brandon Lake": [
+   15,
+   5,
+   15
+  ],
+  "CeCe Winans": [
+   21,
+   11,
+   21
+  ],
+  "Chandler Moore": [
+   65,
+   31,
+   65
+  ],
+  "Chris Brown": [
+   15,
+   5,
+   15
+  ],
+  "Clergystrings": [
+   30,
+   10,
+   30
+  ],
+  "Cody Carnes": [
+   17,
+   9,
+   17
   ],
   "Dasola Akinbule": [
    21,
@@ -56,124 +56,129 @@
    21
   ],
   "EJ Newton": [
-   9,
-   0,
-   9
+   14,
+   4,
+   14
   ],
   "Ebuka Songs": [
+   22,
    11,
-   0,
-   11
+   22
   ],
   "Elevation Worship": [
-   10,
-   0,
-   10
+   25,
+   15,
+   25
   ],
   "Eli Soares": [
+   8,
    4,
-   0,
-   4
+   8
   ],
   "EmmaOMG": [
-   158,
+   251,
    0,
-   158
+   251
   ],
   "Faith Captain": [
-   11,
+   22,
    0,
-   11
+   22
   ],
   "Great Grace Music": [
-   9,
-   0,
-   9
+   14,
+   4,
+   14
   ],
   "Hope Darst": [
-   16,
-   0,
-   16
+   24,
+   8,
+   24
   ],
   "Jenn Johnson": [
+   21,
+   11,
+   21
+  ],
+  "Joe Mettle": [
+   55,
+   12,
+   55
+  ],
+  "Jumoke Oshoboke": [
+   14,
+   0,
+   14
+  ],
+  "Lawrence Oyor": [
+   12,
+   0,
+   12
+  ],
+  "Love Song": [
    11,
    0,
    11
   ],
-  "Joe Mettle": [
-   43,
-   0,
-   43
-  ],
-  "Jumoke Oshoboke": [
-   7,
-   0,
-   7
-  ],
-  "Lawrence Oyor": [
-   6,
-   0,
-   6
-  ],
-  "Love Song": [
-   6,
-   0,
-   6
-  ],
   "Malcolm Rue": [
-   4,
-   0,
-   4
-  ],
-  "Maverick City Music": [
    9,
    0,
    9
   ],
+  "Maverick City Music": [
+   27,
+   19,
+   27
+  ],
   "Micah Stampley": [
-   6,
+   12,
    0,
-   6
+   12
   ],
   "Moses Bliss": [
+   22,
    11,
-   0,
-   11
+   22
+  ],
+  "Naomi Raine": [
+   10,
+   10,
+   10
   ],
   "Nathaniel bassey": [
-   133,
-   0,
-   133
+   180,
+   7,
+   180
   ],
   "Oba": [
-   15,
-   0,
-   15
+   22,
+   7,
+   22
   ],
   "Onos Ariyo": [
-   2,
-   0,
-   2
-  ],
-  "Sunmisola Agbebi": [
-   24,
-   0,
-   24
-  ],
-  "Terrian": [
    4,
    0,
    4
   ],
+  "Sunmisola Agbebi": [
+   37,
+   12,
+   37
+  ],
+  "Terrian": [
+   8,
+   4,
+   8
+  ],
   "The Belonging Co": [
-   16,
-   0,
-   16
+   24,
+   8,
+   24
   ],
   "The OhEmGee Band": [
-   21,
+   42,
    0,
-   21
+   42
   ],
   "The OhEmGee Choir": [
    17,
@@ -181,19 +186,19 @@
    17
   ],
   "Travis Greene": [
-   20,
-   0,
-   20
+   30,
+   10,
+   30
   ],
   "Unwana Bassey": [
-   7,
+   14,
    0,
-   7
+   14
   ],
   "kaestrings": [
-   73,
-   0,
-   73
+   117,
+   18,
+   117
   ]
  },
  "compare": [],
@@ -209,7 +214,12 @@
  },
  "days": {
   "2026-12-31": {
-   "faith": 524,
+   "faith": 704,
+   "secular": 0,
+   "untagged": 0
+  },
+  "2027-01-01": {
+   "faith": 123,
    "secular": 0,
    "untagged": 0
   }
@@ -220,73 +230,73 @@
  "sounds_year": 0.0,
  "spotify_range": null,
  "this_week": {
-  "faith": 524.1,
+  "faith": 826.9,
   "secular": 0,
-  "total": 524.1,
+  "total": 826.9,
   "untagged": 0
  },
  "top_month": [
   {
    "artist": "EmmaOMG",
-   "minutes": 158.3,
+   "minutes": 251.0,
    "tag": "faith"
   },
   {
    "artist": "Nathaniel bassey",
-   "minutes": 132.5,
+   "minutes": 180.0,
    "tag": "faith"
   },
   {
    "artist": "kaestrings",
-   "minutes": 72.5,
-   "tag": "faith"
-  },
-  {
-   "artist": "Joe Mettle",
-   "minutes": 42.6,
+   "minutes": 116.7,
    "tag": "faith"
   },
   {
    "artist": "Chandler Moore",
-   "minutes": 33.4,
+   "minutes": 64.5,
    "tag": "faith"
   },
   {
-   "artist": "Sunmisola Agbebi",
-   "minutes": 24.4,
+   "artist": "Joe Mettle",
+   "minutes": 54.8,
    "tag": "faith"
   },
   {
    "artist": "The OhEmGee Band",
-   "minutes": 21.0,
+   "minutes": 42.1,
    "tag": "faith"
   },
   {
-   "artist": "Dunsin Oyekan",
-   "minutes": 20.8,
+   "artist": "Sunmisola Agbebi",
+   "minutes": 36.7,
    "tag": "faith"
-  },
-  {
-   "artist": "Dasola Akinbule",
-   "minutes": 20.8,
-   "tag": "untagged"
   },
   {
    "artist": "Clergystrings",
-   "minutes": 20.1,
+   "minutes": 30.1,
    "tag": "faith"
+  },
+  {
+   "artist": "Travis Greene",
+   "minutes": 29.6,
+   "tag": "faith"
+  },
+  {
+   "artist": "Maverick City Music",
+   "minutes": 27.5,
+   "tag": "untagged"
   }
  ],
  "top_week": [],
  "top_week_start": "2026-12-21",
  "untagged": [],
- "updated": "2026-12-31T20:52+00:00",
+ "updated": "2027-01-01T01:55+00:00",
  "warnings": [],
  "weeks": [],
  "year": {
-  "faith": 0,
+  "faith": 122.5,
   "secular": 0,
-  "total": 0,
+  "total": 122.5,
   "untagged": 0
  },
  "year_elapsed": 0.0
