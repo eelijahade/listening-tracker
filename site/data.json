@@ -372,10 +372,8 @@
    "minutes": 2
   }
  ],
- "updated": "2027-01-01T18:15+00:00",
- "warnings": [
-  "ListenBrainz didn't answer this time (unreadable reply), so its numbers may be out of date. The next run tries again and catches up."
- ],
+ "updated": "2027-01-01T23:45+00:00",
+ "warnings": [],
  "weeks": [],
  "year": {
   "faith": 191.1,
