@@ -51,14 +51,19 @@
    2
   ],
   "Dasola Akinbule": [
-   21,
-   0,
-   21
+   31,
+   10,
+   31
+  ],
+  "Domi Nova": [
+   3,
+   3,
+   3
   ],
   "Dunsin Oyekan": [
-   21,
-   0,
-   21
+   31,
+   10,
+   31
   ],
   "EJ Newton": [
    14,
@@ -69,6 +74,11 @@
    22,
    11,
    22
+  ],
+  "Eldur Hættu": [
+   3,
+   3,
+   3
   ],
   "Elevation Worship": [
    25,
@@ -81,14 +91,19 @@
    8
   ],
   "EmmaOMG": [
-   251,
-   0,
-   251
+   270,
+   19,
+   270
+  ],
+  "Eyøni": [
+   3,
+   3,
+   3
   ],
   "Faith Captain": [
-   22,
-   0,
-   22
+   33,
+   11,
+   33
   ],
   "Great Grace Music": [
    14,
@@ -135,6 +150,11 @@
    0,
    12
   ],
+  "Lennon McKenna": [
+   2,
+   2,
+   2
+  ],
   "Love Song": [
    11,
    0,
@@ -166,9 +186,9 @@
    10
   ],
   "Nathaniel bassey": [
-   208,
-   36,
-   208
+   219,
+   46,
+   219
   ],
   "Oba": [
    22,
@@ -244,9 +264,9 @@
    "untagged": 0
   },
   "2027-01-01": {
-   "faith": 151,
+   "faith": 191,
    "secular": 0,
-   "untagged": 12
+   "untagged": 23
   }
  },
  "first_day": "2026-12-31",
@@ -255,20 +275,20 @@
  "sounds_year": 0.0,
  "spotify_range": null,
  "this_week": {
-  "faith": 855.4,
+  "faith": 895.5,
   "secular": 0,
-  "total": 867.7,
-  "untagged": 12.3
+  "total": 918.5,
+  "untagged": 23.0
  },
  "top_month": [
   {
    "artist": "EmmaOMG",
-   "minutes": 251.0,
+   "minutes": 269.7,
    "tag": "faith"
   },
   {
    "artist": "Nathaniel bassey",
-   "minutes": 208.5,
+   "minutes": 218.9,
    "tag": "faith"
   },
   {
@@ -297,18 +317,18 @@
    "tag": "faith"
   },
   {
-   "artist": "Clergystrings",
-   "minutes": 30.1,
+   "artist": "Faith Captain",
+   "minutes": 33.1,
    "tag": "faith"
   },
   {
-   "artist": "Travis Greene",
-   "minutes": 29.6,
+   "artist": "Dunsin Oyekan",
+   "minutes": 31.3,
    "tag": "faith"
   },
   {
-   "artist": "Maverick City Music",
-   "minutes": 27.5,
+   "artist": "Dasola Akinbule",
+   "minutes": 31.3,
    "tag": "untagged"
   }
  ],
@@ -316,7 +336,19 @@
  "top_week_start": "2026-12-21",
  "untagged": [
   {
+   "artist": "Domi Nova",
+   "minutes": 3
+  },
+  {
+   "artist": "Eyøni",
+   "minutes": 3
+  },
+  {
    "artist": "Waqar Jachin",
+   "minutes": 3
+  },
+  {
+   "artist": "Eldur Hættu",
    "minutes": 3
   },
   {
@@ -332,18 +364,24 @@
    "minutes": 2
   },
   {
+   "artist": "Lennon McKenna",
+   "minutes": 2
+  },
+  {
    "artist": "Josephe Burke",
    "minutes": 2
   }
  ],
- "updated": "2027-01-01T09:48+00:00",
- "warnings": [],
+ "updated": "2027-01-01T18:15+00:00",
+ "warnings": [
+  "ListenBrainz didn't answer this time (unreadable reply), so its numbers may be out of date. The next run tries again and catches up."
+ ],
  "weeks": [],
  "year": {
-  "faith": 151.0,
+  "faith": 191.1,
   "secular": 0,
-  "total": 163.4,
-  "untagged": 12.3
+  "total": 214.1,
+  "untagged": 23.0
  },
  "year_elapsed": 0.0
 }

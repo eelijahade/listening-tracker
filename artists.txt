@@ -1,8 +1,12 @@
 artist,tag
+Domi Nova,
+Eyøni,
 Waqar Jachin,
+Eldur Hættu,
 J. Alke,
 Dalby,
 Hues of Ruby,
+Lennon McKenna,
 Josephe Burke,
 AJR,secular
 anbuu,secular
