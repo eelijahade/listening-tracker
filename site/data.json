@@ -45,6 +45,11 @@
    9,
    17
   ],
+  "Dalby": [
+   2,
+   2,
+   2
+  ],
   "Dasola Akinbule": [
    21,
    0,
@@ -95,15 +100,30 @@
    8,
    24
   ],
+  "Hues of Ruby": [
+   2,
+   2,
+   2
+  ],
+  "J. Alke": [
+   3,
+   3,
+   3
+  ],
   "Jenn Johnson": [
    21,
    11,
    21
   ],
   "Joe Mettle": [
-   55,
-   12,
-   55
+   64,
+   21,
+   64
+  ],
+  "Josephe Burke": [
+   2,
+   2,
+   2
   ],
   "Jumoke Oshoboke": [
    14,
@@ -146,9 +166,9 @@
    10
   ],
   "Nathaniel bassey": [
-   180,
-   7,
-   180
+   208,
+   36,
+   208
   ],
   "Oba": [
    22,
@@ -181,9 +201,9 @@
    42
   ],
   "The OhEmGee Choir": [
-   17,
+   25,
    0,
-   17
+   25
   ],
   "Travis Greene": [
    30,
@@ -194,6 +214,11 @@
    14,
    0,
    14
+  ],
+  "Waqar Jachin": [
+   3,
+   3,
+   3
   ],
   "kaestrings": [
    117,
@@ -219,9 +244,9 @@
    "untagged": 0
   },
   "2027-01-01": {
-   "faith": 123,
+   "faith": 151,
    "secular": 0,
-   "untagged": 0
+   "untagged": 12
   }
  },
  "first_day": "2026-12-31",
@@ -230,10 +255,10 @@
  "sounds_year": 0.0,
  "spotify_range": null,
  "this_week": {
-  "faith": 826.9,
+  "faith": 855.4,
   "secular": 0,
-  "total": 826.9,
-  "untagged": 0
+  "total": 867.7,
+  "untagged": 12.3
  },
  "top_month": [
   {
@@ -243,7 +268,7 @@
   },
   {
    "artist": "Nathaniel bassey",
-   "minutes": 180.0,
+   "minutes": 208.5,
    "tag": "faith"
   },
   {
@@ -258,7 +283,7 @@
   },
   {
    "artist": "Joe Mettle",
-   "minutes": 54.8,
+   "minutes": 63.9,
    "tag": "faith"
   },
   {
@@ -289,15 +314,36 @@
  ],
  "top_week": [],
  "top_week_start": "2026-12-21",
- "untagged": [],
- "updated": "2027-01-01T01:55+00:00",
+ "untagged": [
+  {
+   "artist": "Waqar Jachin",
+   "minutes": 3
+  },
+  {
+   "artist": "J. Alke",
+   "minutes": 3
+  },
+  {
+   "artist": "Dalby",
+   "minutes": 2
+  },
+  {
+   "artist": "Hues of Ruby",
+   "minutes": 2
+  },
+  {
+   "artist": "Josephe Burke",
+   "minutes": 2
+  }
+ ],
+ "updated": "2027-01-01T09:48+00:00",
  "warnings": [],
  "weeks": [],
  "year": {
-  "faith": 122.5,
+  "faith": 151.0,
   "secular": 0,
-  "total": 122.5,
-  "untagged": 0
+  "total": 163.4,
+  "untagged": 12.3
  },
  "year_elapsed": 0.0
 }

@@ -1,4 +1,9 @@
 artist,tag
+Waqar Jachin,
+J. Alke,
+Dalby,
+Hues of Ruby,
+Josephe Burke,
 AJR,secular
 anbuu,secular
 Andy Mineo,faith

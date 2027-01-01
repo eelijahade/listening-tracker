@@ -79,12 +79,8 @@
     5
    ],
    "Let It Show (Live) | kaestrings": [
-    479824,
-    1
-   ],
-   "Let It Show - Live | kaestrings": [
-    479824,
-    1
+    959648,
+    2
    ],
    "Like a Symphony (feat. Unwana Bassey & Jumoke Oshoboke) | Nathaniel bassey | Jumoke Oshoboke | Unwana Bassey": [
     847152,
@@ -103,12 +99,12 @@
     1
    ],
    "O Ti Mu Wa Ye - Live | EmmaOMG": [
-    1493031,
-    3
-   ],
-   "O Ti Mu Wa Ye - Live | EmmaOMG | The OhEmGee Choir": [
     995354,
     2
+   ],
+   "O Ti Mu Wa Ye - Live | EmmaOMG | The OhEmGee Choir": [
+    1493031,
+    3
    ],
    "Oba Awon Oba | Joe Mettle | Sunmisola Agbebi": [
     1466320,
@@ -139,20 +135,12 @@
     2
    ],
    "Rahama (Live) | kaestrings": [
-    1193044,
-    2
-   ],
-   "Rahama - Live | kaestrings": [
-    596522,
-    1
+    1789566,
+    3
    ],
    "Tare (Live) | kaestrings": [
-    477280,
-    1
-   ],
-   "Tare - Live | kaestrings": [
-    477280,
-    1
+    954560,
+    2
    ],
    "The Blood | Nathaniel bassey": [
     693066,
@@ -183,7 +171,9 @@
  "2027-01-01": {
   "hours": {
    "00": 3952029,
-   "01": 3398805
+   "01": 3399811,
+   "02": 1709903,
+   "09": 740961
   },
   "songs": {
    "All Things Are Possible (Live) | Great Grace Music | EJ Newton": [
@@ -198,12 +188,20 @@
     561714,
     1
    ],
-   "Firm Foundation (He Won't) | Cody Carnes | Maverick City Music | Chandler Moore": [
+   "Firm Foundation (He Won't) [feat. Cody Carnes] | Maverick City Music | Chandler Moore | Cody Carnes": [
     524757,
+    1
+   ],
+   "Full Of Air | Josephe Burke": [
+    138541,
     1
    ],
    "Holy Forever (Live) | CeCe Winans | Jenn Johnson | Bethel Music": [
     642837,
+    1
+   ],
+   "In the Light of the Moon | Hues of Ruby": [
+    143166,
     1
    ],
    "Jireh (feat. Chandler Moore & Naomi Raine) | Elevation Worship | Maverick City Music | Naomi Raine | Chandler Moore": [
@@ -218,7 +216,11 @@
     253253,
     1
    ],
-   "Made A Way | Travis Greene": [
+   "Leaving The Nest | J. Alke": [
+    152000,
+    1
+   ],
+   "Made a Way | Travis Greene": [
     591333,
     1
    ],
@@ -230,20 +232,40 @@
     648235,
     1
    ],
+   "New Light | Dalby": [
+    146801,
+    1
+   ],
    "Oba Awon Oba | Joe Mettle | Sunmisola Agbebi": [
     733160,
     1
    ],
    "Olorun Agbaye - You Are Mighty | Chandler Moore | Nathaniel bassey | Oba": [
-    436324,
-    1
+    437330,
+    2
    ],
    "Praise (feat. Brandon Lake, Chris Brown & Chandler Moore) | Elevation Worship | Brandon Lake | Chandler Moore | Chris Brown": [
     304535,
     1
    ],
+   "The Kadosh | Joe Mettle | Nathaniel bassey": [
+    545576,
+    1
+   ],
    "Walk On Water - Live | kaestrings": [
     538235,
+    1
+   ],
+   "White Feathers | Waqar Jachin": [
+    160453,
+    1
+   ],
+   "Yahweh Sabaoth | Nathaniel bassey": [
+    700000,
+    1
+   ],
+   "Yeshua Hamashiach | Nathaniel bassey": [
+    464327,
     1
    ]
   }
