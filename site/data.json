@@ -91,9 +91,9 @@
    8
   ],
   "EmmaOMG": [
-   270,
-   19,
-   270
+   287,
+   36,
+   287
   ],
   "Eyøni": [
    3,
@@ -109,6 +109,11 @@
    14,
    4,
    14
+  ],
+  "Greatman Takit": [
+   5,
+   5,
+   5
   ],
   "Hope Darst": [
    24,
@@ -186,9 +191,9 @@
    10
   ],
   "Nathaniel bassey": [
-   219,
-   46,
-   219
+   224,
+   51,
+   224
   ],
   "Oba": [
    22,
@@ -267,6 +272,11 @@
    "faith": 191,
    "secular": 0,
    "untagged": 23
+  },
+  "2027-01-02": {
+   "faith": 23,
+   "secular": 0,
+   "untagged": 0
   }
  },
  "first_day": "2026-12-31",
@@ -275,20 +285,20 @@
  "sounds_year": 0.0,
  "spotify_range": null,
  "this_week": {
-  "faith": 895.5,
+  "faith": 918.4,
   "secular": 0,
-  "total": 918.5,
+  "total": 941.4,
   "untagged": 23.0
  },
  "top_month": [
   {
    "artist": "EmmaOMG",
-   "minutes": 269.7,
+   "minutes": 287.4,
    "tag": "faith"
   },
   {
    "artist": "Nathaniel bassey",
-   "minutes": 218.9,
+   "minutes": 224.0,
    "tag": "faith"
   },
   {
@@ -372,13 +382,13 @@
    "minutes": 2
   }
  ],
- "updated": "2027-01-02T06:19+00:00",
+ "updated": "2027-01-02T14:29+00:00",
  "warnings": [],
  "weeks": [],
  "year": {
-  "faith": 191.1,
+  "faith": 214.0,
   "secular": 0,
-  "total": 214.1,
+  "total": 237.0,
   "untagged": 23.0
  },
  "year_elapsed": 0.00274
